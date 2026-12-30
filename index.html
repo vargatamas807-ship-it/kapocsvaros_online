@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172b3a" />
+  <title>Kapocsváros – online játék</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header><div class="eyebrow">ONLINE TÁRSASJÁTÉK</div><h1>Kapocsváros</h1><p class="sub">Építsétek együtt a várost – akár külön telefonokról.</p></header>
+    <section class="panel" id="lobby">
+      <h2>Játékszoba</h2>
+      <label>Játékos neve<input id="playerName" maxlength="24" placeholder="Pl. Tamás" /></label>
+      <div class="actions">
+        <button id="createRoom">Új szoba létrehozása</button>
+      </div>
+      <div class="joinrow"><label>Szobakód<input id="roomCode" maxlength="6" placeholder="ABC123" autocapitalize="characters" /></label><button class="secondary" id="joinRoom">Csatlakozás</button></div>
+      <p class="hint" id="status">A folytatáshoz hozz létre egy Supabase-projektet, és add meg a kapcsolat adatait a beállításoknál.</p>
+    </section>
+    <section class="panel hidden" id="room">
+      <div class="roomhead"><div><div class="eyebrow">JÁTÉKSZOBA</div><h2 id="roomTitle">—</h2></div><button class="secondary small" id="copyInvite">Meghívó másolása</button></div>
+      <p class="hint" id="roomStatus">Kapcsolódás…</p>
+      <h3>Játékosok</h3><ul id="players"></ul>
+      <div class="setup">
+        <label>AI-játékosok száma<select id="aiCount"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label>AI nehézsége<select id="aiLevel"><option value="hard" selected>Nehéz</option></select></label>
+      </div>
+      <button id="startGame">Játék indítása</button>
+      <p class="hint">Ez az első online szobaprototípus. A teljes eredeti szabályrendszer és stratégiai AI még fejlesztés alatt áll.</p>
+    </section>
+    <section class="panel hidden" id="game">
+      <div class="roomhead"><div><div class="eyebrow">KÖZÖS VÁROSÉPÍTÉS</div><h2>Kapocsváros</h2></div><div class="round">1 / 6. forduló</div></div>
+      <div class="city" id="city">
+        <div class="tile">ERDŐ</div><div class="tile">AUTÓPÁLYA</div><div class="tile">ŰRKIKÖTŐ</div>
+        <div class="tile">SZABADSTRAND</div><div class="town">VÁROSHÁZA</div><div class="tile">KIKÖTŐ</div>
+        <div class="tile">REPÜLŐTÉR</div><div class="tile">MARHAFARM</div><div class="tile">HEGYVIDÉK</div>
+        <div class="tile">SZÁNTÓFÖLD</div><div class="tile">ATomerőmű</div><div class="tile">AKTÍV VULKÁN</div>
+      </div>
+      <p class="hint">A játéktábla és a fordulók kezelése jelenleg látvány- és technikai próba; a végleges szabálymotor még nincs bekötve.</p>
+    </section>
+    <footer>Kapocsváros – közösségi, nem hivatalos digitális feldolgozás.</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
