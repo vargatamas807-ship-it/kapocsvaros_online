@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "status": "user-confirmed-position-paired",
+  "source": "Four user photographs: photo pairs 1/2 and 3/4 show the same physical tiles flipped in the same positions, as confirmed by the user.",
+  "physicalTileCount": 57,
+  "faceCount": 114,
+  "edgeGeometryStatus": "not-digitized",
+  "tiles": [
+    {
+      "id": "G28-01",
+      "group": 28,
+      "position": 1,
+      "faces": [
+        "Nightclub",
+        "Stand-up bár"
+      ]
+    },
+    {
+      "id": "G28-02",
+      "group": 28,
+      "position": 2,
+      "faces": [
+        "Gördeszkapark",
+        "Uszoda"
+      ]
+    },
+    {
+      "id": "G28-03",
+      "group": 28,
+      "position": 3,
+      "faces": [
+        "Könyvesbolt",
+        "Park"
+      ]
+    },
+    {
+      "id": "G28-04",
+      "group": 28,
+      "position": 4,
+      "faces": [
+        "Fűvészkert",
+        "Vegyesbolt"
+      ]
+    },
+    {
+      "id": "G28-05",
+      "group": 28,
+      "position": 5,
+      "faces": [
+        "Grund",
+        "Ásatás"
+      ]
+    },
+    {
+      "id": "G28-06",
+      "group": 28,
+      "position": 6,
+      "faces": [
+        "Stadion",
+        "Mentálhigiénés klinika"
+      ]
+    },
+    {
+      "id": "G28-07",
+      "group": 28,
+      "position": 7,
+      "faces": [
+        "Állatmenhely",
+        "Zsinagóga"
+      ]
+    },
+    {
+      "id": "G28-08",
+      "group": 28,
+      "position": 8,
+      "faces": [
+        "Sörözde",
+        "Kemping"
+      ]
+    },
+    {
+      "id": "G28-09",
+      "group": 28,
+      "position": 9,
+      "faces": [
+        "Rendőrség",
+        "Turistaközpont"
+      ]
+    },
+    {
+      "id": "G28-10",
+      "group": 28,
+      "position": 10,
+      "faces": [
+        "Templom",
+        "Hot dog árus"
+      ]
+    },
+    {
+      "id": "G28-11",
+      "group": 28,
+      "position": 11,
+      "faces": [
+        "Családsegítő központ",
+        "Szépségszalon"
+      ]
+    },
+    {
+      "id": "G28-12",
+      "group": 28,
+      "position": 12,
+      "faces": [
+        "Kaszinó",
+        "Irodaház"
+      ]
+    },
+    {
+      "id": "G28-13",
+      "group": 28,
+      "position": 13,
+      "faces": [
+        "Piac",
+        "Földönkívüli nagykövetség"
+      ]
+    },
+    {
+      "id": "G28-14",
+      "group": 28,
+      "position": 14,
+      "faces": [
+        "Főtér",
+        "Benzinkút"
+      ]
+    },
+    {
+      "id": "G28-15",
+      "group": 28,
+      "position": 15,
+      "faces": [
+        "Mosoda",
+        "Robotgyár"
+      ]
+    },
+    {
+      "id": "G28-16",
+      "group": 28,
+      "position": 16,
+      "faces": [
+        "Anonim alkoholisták",
+        "Posta"
+      ]
+    },
+    {
+      "id": "G28-17",
+      "group": 28,
+      "position": 17,
+      "faces": [
+        "Játszótér",
+        "Kiállítóközpont"
+      ]
+    },
+    {
+      "id": "G28-18",
+      "group": 28,
+      "position": 18,
+      "faces": [
+        "Bíróság",
+        "5G torony"
+      ]
+    },
+    {
+      "id": "G28-19",
+      "group": 28,
+      "position": 19,
+      "faces": [
+        "Nyilvános WC",
+        "Óvóhely"
+      ]
+    },
+    {
+      "id": "G28-20",
+      "group": 28,
+      "position": 20,
+      "faces": [
+        "Egy híres ember szobra",
+        "Utazási iroda"
+      ]
+    },
+    {
+      "id": "G28-21",
+      "group": 28,
+      "position": 21,
+      "faces": [
+        "Televízióállomás",
+        "Szénbánya"
+      ]
+    },
+    {
+      "id": "G28-22",
+      "group": 28,
+      "position": 22,
+      "faces": [
+        "Közösségi ház",
+        "Művészeti galéria"
+      ]
+    },
+    {
+      "id": "G28-23",
+      "group": 28,
+      "position": 23,
+      "faces": [
+        "Kutatóközpont",
+        "Vasedény"
+      ]
+    },
+    {
+      "id": "G28-24",
+      "group": 28,
+      "position": 24,
+      "faces": [
+        "Főiskola",
+        "Boxklub"
+      ]
+    },
+    {
+      "id": "G28-25",
+      "group": 28,
+      "position": 25,
+      "faces": [
+        "Buddhista templom",
+        "Akvárium"
+      ]
+    },
+    {
+      "id": "G28-26",
+      "group": 28,
+      "position": 26,
+      "faces": [
+        "Börtön",
+        "Buszpályaudvar"
+      ]
+    },
+    {
+      "id": "G28-27",
+      "group": 28,
+      "position": 27,
+      "faces": [
+        "Edzőterem",
+        "Bank"
+      ]
+    },
+    {
+      "id": "G28-28",
+      "group": 28,
+      "position": 28,
+      "faces": [
+        "Filmsúdió",
+        "Szuperhős főhadiszállás"
+      ]
+    },
+    {
+      "id": "G29-01",
+      "group": 29,
+      "position": 1,
+      "faces": [
+        "Sellők tava",
+        "Kocsma"
+      ]
+    },
+    {
+      "id": "G29-02",
+      "group": 29,
+      "position": 2,
+      "faces": [
+        "Felhőkarcoló",
+        "Ifjúsági szálló"
+      ]
+    },
+    {
+      "id": "G29-03",
+      "group": 29,
+      "position": 3,
+      "faces": [
+        "Modellügynökség",
+        "Vasútállomás"
+      ]
+    },
+    {
+      "id": "G29-04",
+      "group": 29,
+      "position": 4,
+      "faces": [
+        "Pártszékház",
+        "Kórház"
+      ]
+    },
+    {
+      "id": "G29-05",
+      "group": 29,
+      "position": 5,
+      "faces": [
+        "Szappanműhely",
+        "Terror-elhárítás"
+      ]
+    },
+    {
+      "id": "G29-06",
+      "group": 29,
+      "position": 6,
+      "faces": [
+        "Katakombák",
+        "Tűzoltóság"
+      ]
+    },
+    {
+      "id": "G29-07",
+      "group": 29,
+      "position": 7,
+      "faces": [
+        "Munkaügyi központ",
+        "Biobolt"
+      ]
+    },
+    {
+      "id": "G29-08",
+      "group": 29,
+      "position": 8,
+      "faces": [
+        "Obszervatórium",
+        "Fagylaltárus"
+      ]
+    },
+    {
+      "id": "G29-09",
+      "group": 29,
+      "position": 9,
+      "faces": [
+        "Könyvtár",
+        "Légyott motel"
+      ]
+    },
+    {
+      "id": "G29-10",
+      "group": 29,
+      "position": 10,
+      "faces": [
+        "Hadtörténeti múzeum",
+        "Garázs-vásár"
+      ]
+    },
+    {
+      "id": "G29-11",
+      "group": 29,
+      "position": 11,
+      "faces": [
+        "Graffitifal",
+        "Francia étterem"
+      ]
+    },
+    {
+      "id": "G29-12",
+      "group": 29,
+      "position": 12,
+      "faces": [
+        "Opera",
+        "Középkori étterem"
+      ]
+    },
+    {
+      "id": "G29-13",
+      "group": 29,
+      "position": 13,
+      "faces": [
+        "Kabaré",
+        "Temető"
+      ]
+    },
+    {
+      "id": "G29-14",
+      "group": 29,
+      "position": 14,
+      "faces": [
+        "Hulladékudvar",
+        "Óvoda"
+      ]
+    },
+    {
+      "id": "G29-15",
+      "group": 29,
+      "position": 15,
+      "faces": [
+        "Kísértetkastély",
+        "Nyomda"
+      ]
+    },
+    {
+      "id": "G29-16",
+      "group": 29,
+      "position": 16,
+      "faces": [
+        "Pékség",
+        "Drog-ambulancia"
+      ]
+    },
+    {
+      "id": "G29-17",
+      "group": 29,
+      "position": 17,
+      "faces": [
+        "Társasjáték-kávézó",
+        "Légszennyező berendezések"
+      ]
+    },
+    {
+      "id": "G29-18",
+      "group": 29,
+      "position": 18,
+      "faces": [
+        "Outlet áruház",
+        "Luxushotel"
+      ]
+    },
+    {
+      "id": "G29-19",
+      "group": 29,
+      "position": 19,
+      "faces": [
+        "Üzleti iskola",
+        "Cirkusz"
+      ]
+    },
+    {
+      "id": "G29-20",
+      "group": 29,
+      "position": 20,
+      "faces": [
+        "Karaoke bár",
+        "Ékszerbolt"
+      ]
+    },
+    {
+      "id": "G29-21",
+      "group": 29,
+      "position": 21,
+      "faces": [
+        "Kínai étterem",
+        "Mozi"
+      ]
+    },
+    {
+      "id": "G29-22",
+      "group": 29,
+      "position": 22,
+      "faces": [
+        "Fazekasműhely",
+        "Mecset"
+      ]
+    },
+    {
+      "id": "G29-23",
+      "group": 29,
+      "position": 23,
+      "faces": [
+        "Vár",
+        "Adóhivatal"
+      ]
+    },
+    {
+      "id": "G29-24",
+      "group": 29,
+      "position": 24,
+      "faces": [
+        "Közösségi kert",
+        "Minigolf"
+      ]
+    },
+    {
+      "id": "G29-25",
+      "group": 29,
+      "position": 25,
+      "faces": [
+        "Borbély",
+        "Jógastúdió"
+      ]
+    },
+    {
+      "id": "G29-26",
+      "group": 29,
+      "position": 26,
+      "faces": [
+        "Gyógyszertár",
+        "Turkáló"
+      ]
+    },
+    {
+      "id": "G29-27",
+      "group": 29,
+      "position": 27,
+      "faces": [
+        "Szerkesztőség",
+        "Idősek otthona"
+      ]
+    },
+    {
+      "id": "G29-28",
+      "group": 29,
+      "position": 28,
+      "faces": [
+        "Lakópark",
+        "Halárus"
+      ]
+    },
+    {
+      "id": "G29-29",
+      "group": 29,
+      "position": 29,
+      "faces": [
+        "Dohányzó szoba",
+        "Iskola"
+      ]
+    }
+  ]
+}
