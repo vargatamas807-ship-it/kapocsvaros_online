@@ -1,0 +1,3 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {makeRoomStateMessage,readRoomStateMessage} from '../src/online/room-state-message.js';
+test('encodes and decodes snapshot',()=>{const m=makeRoomStateMessage({roomId:'ABCD',revision:3,state:{turn:2}},'m-1');const r=readRoomStateMessage(m,'ABCD');assert.equal(r.valid,true);assert.deepEqual(r.snapshot,{roomId:'ABCD',revision:3,state:{turn:2}});});
+test('rejects wrong room and malformed message',()=>{const m=makeRoomStateMessage({roomId:'ABCD',revision:0,state:{}},'m-2');assert.equal(readRoomStateMessage(m,'WXYZ').valid,false);assert.equal(readRoomStateMessage({...m,revision:-1},'ABCD').valid,false);});

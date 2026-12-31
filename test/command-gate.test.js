@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {createCommandEnvelope,validateCommandEnvelope} from '../src/online/command-gate.js';
+const ctx={roomId:'ROOM1',actorId:'P1',role:'host',currentRevision:4};
+const valid=()=>createCommandEnvelope({commandId:'CMD1',roomId:'ROOM1',actorId:'P1',type:'place_tile',expectedRevision:4,payload:{x:2,y:3}});
+test('accepts valid command',()=>assert.equal(validateCommandEnvelope(valid(),ctx).ok,true));
+test('rejects another room',()=>{const c=valid();c.roomId='ROOM2';assert.equal(validateCommandEnvelope(c,ctx).code,'ROOM_MISMATCH');});
+test('rejects actor mismatch',()=>{const c=valid();c.actorId='P2';assert.equal(validateCommandEnvelope(c,ctx).code,'ACTOR_MISMATCH');});
+test('rejects stale revision',()=>{const c=valid();c.expectedRevision=3;assert.equal(validateCommandEnvelope(c,ctx).code,'STALE_REVISION');});
+test('allows any seated player to start the shared game',()=>{const c=valid();c.type='start_game';assert.equal(validateCommandEnvelope(c,{...ctx,role:'player'}).ok,true);});
+test('rejects missing fields',()=>{const c=valid();delete c.commandId;assert.equal(validateCommandEnvelope(c,ctx).code,'MISSING_FIELD');});
+test('rejects malformed payload',()=>{const c=valid();c.payload=null;assert.equal(validateCommandEnvelope(c,ctx).code,'INVALID_PAYLOAD');});
+test('does not mutate caller payload',()=>{const c=valid(),r=validateCommandEnvelope(c,ctx);r.command.payload.x=99;assert.equal(c.payload.x,2);});
+test('rejects invalid roles',()=>assert.equal(validateCommandEnvelope(valid(),{...ctx,role:'admin'}).code,'INVALID_ROLE'));
+test('rejects invalid revision',()=>{const c=valid();c.expectedRevision=1.5;assert.equal(validateCommandEnvelope(c,ctx).code,'INVALID_REVISION');});

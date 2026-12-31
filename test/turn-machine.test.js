@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createCampaign, advancePhase, completeRound, getRoundRoles } from '../src/game/turn-machine.js';
+const players=[{id:'p1',name:'A'},{id:'p2',name:'B'},{id:'p3',name:'C'}];
+test('creates a six-round campaign with three cones',()=>{const s=createCampaign(players);assert.equal(s.round,1);assert.equal(s.phase,'cone_placement');assert.equal(s.conesAvailable,3);});
+test('rejects invalid player counts and duplicate ids',()=>{assert.throws(()=>createCampaign([players[0]]));assert.throws(()=>createCampaign([players[0],players[0]]));});
+test('advances phases in official turn order',()=>{let s=createCampaign(players);for(const phase of ['mayor_plan','discussion','reveal','placement','round_complete']){s=advancePhase(s);assert.equal(s.phase,phase);}});
+test('requires round completion before next round',()=>{const s=createCampaign(players);assert.throws(()=>completeRound(s));});
+test('perfect round unlocks fourth cone and grants bonus',()=>{let s=createCampaign(players);while(s.phase!=='round_complete')s=advancePhase(s);s=completeRound(s,{perfect:true});assert.equal(s.round,2);assert.equal(s.conesAvailable,4);assert.equal(s.bonusTilesEarned,1);assert.equal(s.mayorIndex,1);});
+test('non-perfect round keeps three cones',()=>{let s=createCampaign(players);while(s.phase!=='round_complete')s=advancePhase(s);s=completeRound(s);assert.equal(s.round,2);assert.equal(s.conesAvailable,3);});
+test('sixth round ends campaign',()=>{let s=createCampaign(players);for(let i=0;i<6;i++){while(s.phase!=='round_complete')s=advancePhase(s);s=completeRound(s,{perfect:false});}assert.equal(s.phase,'finished');assert.equal(s.completedRounds,6);});
+test('roles rotate to previous deputy',()=>{const s=createCampaign(players);assert.equal(getRoundRoles(s).mayor.id,'p1');assert.equal(getRoundRoles(s).deputy.id,'p2');});
