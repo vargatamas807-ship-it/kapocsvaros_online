@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {scoreTreeEdges} from '../src/game/tree-scoring.js';
 import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess,reveal,nextRound,placeUnmatchedTile,aiMayor,aiGuess,legalBonusCells,placeBonusTile} from '../src/game/engine.js';
 import {PHYSICAL_TILES} from '../src/game/tile-catalog.js';
 function setup(){let g=createGame([{id:'a',name:'A'},{id:'b',name:'B'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);return drawRound(g);}
@@ -48,4 +49,21 @@ test('bonus tile cannot face its coloured edge toward an existing city tile',()=
   const board=[{x:0,y:0,name:'A'}];
   assert.ok(legalBonusCells(board,0).some(p=>p.x===1&&p.y===0));
   assert.ok(!legalBonusCells(board,2).some(p=>p.x===1&&p.y===0));
+});
+
+test('exact tree scorer counts only matching half-tree edges',()=>{
+  const board=[{x:0,y:0,edgeTrees:{east:true}},{x:1,y:0,edgeTrees:{west:true}}];
+  assert.deepEqual(scoreTreeEdges(board),{score:1,complete:true,unknownEdges:0,connections:1});
+  board[1].edgeTrees.west=false;
+  assert.equal(scoreTreeEdges(board).score,0);
+});
+test('exact tree scorer marks missing edge transcription as incomplete',()=>{
+  const result=scoreTreeEdges([{x:0,y:0},{x:1,y:0,edgeTrees:{west:true}}]);
+  assert.equal(result.complete,false);
+  assert.equal(result.unknownEdges,1);
+});
+test('exact tree scorer respects a bonus tile blocked side',()=>{
+  const result=scoreTreeEdges([{x:0,y:0,edgeTrees:{east:true}},{x:1,y:0,isBonus:true,blockedSide:'west'}]);
+  assert.equal(result.score,0);
+  assert.equal(result.complete,true);
 });
