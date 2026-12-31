@@ -13,6 +13,10 @@
       "faces": [
         "Nightclub",
         "Stand-up bár"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -22,6 +26,10 @@
       "faces": [
         "Gördeszkapark",
         "Uszoda"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -31,6 +39,10 @@
       "faces": [
         "Könyvesbolt",
         "Park"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -40,6 +52,10 @@
       "faces": [
         "Fűvészkert",
         "Vegyesbolt"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -49,6 +65,10 @@
       "faces": [
         "Grund",
         "Ásatás"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -58,6 +78,10 @@
       "faces": [
         "Stadion",
         "Mentálhigiénés klinika"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -67,6 +91,10 @@
       "faces": [
         "Állatmenhely",
         "Zsinagóga"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -76,6 +104,10 @@
       "faces": [
         "Sörözde",
         "Kemping"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -85,6 +117,10 @@
       "faces": [
         "Rendőrség",
         "Turistaközpont"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -94,6 +130,10 @@
       "faces": [
         "Templom",
         "Hot dog árus"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -103,6 +143,10 @@
       "faces": [
         "Családsegítő központ",
         "Szépségszalon"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -112,6 +156,10 @@
       "faces": [
         "Kaszinó",
         "Irodaház"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -121,6 +169,10 @@
       "faces": [
         "Piac",
         "Földönkívüli nagykövetség"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -130,6 +182,10 @@
       "faces": [
         "Főtér",
         "Benzinkút"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -139,6 +195,10 @@
       "faces": [
         "Mosoda",
         "Robotgyár"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -148,6 +208,10 @@
       "faces": [
         "Anonim alkoholisták",
         "Posta"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -157,6 +221,10 @@
       "faces": [
         "Játszótér",
         "Kiállítóközpont"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -166,6 +234,10 @@
       "faces": [
         "Bíróság",
         "5G torony"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -175,6 +247,10 @@
       "faces": [
         "Nyilvános WC",
         "Óvóhely"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -184,6 +260,10 @@
       "faces": [
         "Egy híres ember szobra",
         "Utazási iroda"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -193,6 +273,10 @@
       "faces": [
         "Televízióállomás",
         "Szénbánya"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -202,6 +286,10 @@
       "faces": [
         "Közösségi ház",
         "Művészeti galéria"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -211,6 +299,10 @@
       "faces": [
         "Kutatóközpont",
         "Vasedény"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -220,6 +312,10 @@
       "faces": [
         "Főiskola",
         "Boxklub"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -229,6 +325,10 @@
       "faces": [
         "Buddhista templom",
         "Akvárium"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -238,6 +338,10 @@
       "faces": [
         "Börtön",
         "Buszpályaudvar"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -247,6 +351,10 @@
       "faces": [
         "Edzőterem",
         "Bank"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -256,6 +364,10 @@
       "faces": [
         "Filmsúdió",
         "Szuperhős főhadiszállás"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -265,6 +377,10 @@
       "faces": [
         "Sellők tava",
         "Kocsma"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -274,6 +390,10 @@
       "faces": [
         "Felhőkarcoló",
         "Ifjúsági szálló"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -283,6 +403,10 @@
       "faces": [
         "Modellügynökség",
         "Vasútállomás"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -292,6 +416,10 @@
       "faces": [
         "Pártszékház",
         "Kórház"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -301,6 +429,10 @@
       "faces": [
         "Szappanműhely",
         "Terror-elhárítás"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -310,6 +442,10 @@
       "faces": [
         "Katakombák",
         "Tűzoltóság"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -319,6 +455,10 @@
       "faces": [
         "Munkaügyi központ",
         "Biobolt"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -328,6 +468,10 @@
       "faces": [
         "Obszervatórium",
         "Fagylaltárus"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -337,6 +481,10 @@
       "faces": [
         "Könyvtár",
         "Légyott motel"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -346,6 +494,10 @@
       "faces": [
         "Hadtörténeti múzeum",
         "Garázs-vásár"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -355,6 +507,10 @@
       "faces": [
         "Graffitifal",
         "Francia étterem"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -364,6 +520,10 @@
       "faces": [
         "Opera",
         "Középkori étterem"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -373,6 +533,10 @@
       "faces": [
         "Kabaré",
         "Temető"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -382,6 +546,10 @@
       "faces": [
         "Hulladékudvar",
         "Óvoda"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -391,6 +559,10 @@
       "faces": [
         "Kísértetkastély",
         "Nyomda"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -400,6 +572,10 @@
       "faces": [
         "Pékség",
         "Drog-ambulancia"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -409,6 +585,10 @@
       "faces": [
         "Társasjáték-kávézó",
         "Légszennyező berendezések"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -418,6 +598,10 @@
       "faces": [
         "Outlet áruház",
         "Luxushotel"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -427,6 +611,10 @@
       "faces": [
         "Üzleti iskola",
         "Cirkusz"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -436,6 +624,10 @@
       "faces": [
         "Karaoke bár",
         "Ékszerbolt"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -445,6 +637,10 @@
       "faces": [
         "Kínai étterem",
         "Mozi"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -454,6 +650,10 @@
       "faces": [
         "Fazekasműhely",
         "Mecset"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -463,6 +663,10 @@
       "faces": [
         "Vár",
         "Adóhivatal"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -472,6 +676,10 @@
       "faces": [
         "Közösségi kert",
         "Minigolf"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -481,6 +689,10 @@
       "faces": [
         "Borbély",
         "Jógastúdió"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -490,6 +702,10 @@
       "faces": [
         "Gyógyszertár",
         "Turkáló"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -499,6 +715,10 @@
       "faces": [
         "Szerkesztőség",
         "Idősek otthona"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -508,6 +728,10 @@
       "faces": [
         "Lakópark",
         "Halárus"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     },
     {
@@ -517,6 +741,10 @@
       "faces": [
         "Dohányzó szoba",
         "Iskola"
+      ],
+      "edgeTreesByFace": [
+        null,
+        null
       ]
     }
   ]

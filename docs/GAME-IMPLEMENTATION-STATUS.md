@@ -19,7 +19,7 @@
 - Az utolsó szoba adatai helyben megmaradnak, így ugyanazon böngészőből folytatható.
 
 ## Még nem tekinthető teljesen szabályhűnek
-- A 114 helyszínlapka-oldal és a 12 bónuszlapka-oldal felirata katalogizálva van. A helyszínlapkák 456 élének út-/fa-geometriája azonban nincs hitelesítve.
+- A 114 helyszínlapka-oldal és a 12 bónuszlapka-oldal felirata katalogizálva van. A katalógus most már mind a 114 oldalhoz külön, négy égtáji élmezőt tart fenn, de a helyszínlapkák 456 élének út-/fa-geometriája még nincs hitelesítve.
 - Emiatt a fa-pontszámot csak a hatodik forduló után számoljuk. Ha az érintkező lapkaélek út-/fa-geometriája nincs hitelesítve, a játék nem ír ki becsült pontszámot, hanem jelzi a hiányzó éladatok számát. A pontos pontozáshoz mind a 114 lapkaoldal 4-4 élének adatát fel kell venni.
 - A 6 kétoldalas bónuszlapka felirata a felhasználó fotói alapján rögzítve (12 oldal), és a tökéletes forduló utáni bónuszlapka-elhelyezés bekerült a játékmenetbe. A bónuszlapka színes oldala forgatással állítható be. A színes oldallal közvetlenül szomszédos mezőre nem kerülhet új helyszínlapka; a tiltás nem terjed ki a teljes sorra vagy oszlopra. A 4 bója két, négy darabos szerepkészletként jelenik meg: a polgármester titkos hozzárendeléséhez, illetve a játékosok tippjéhez használt jelölők; ezek nem külön bónuszlapkák.
 - A felület kattintható táblát használ, de a fizikai lapkák eredeti grafikai oldala és forgatása még nincs teljesen visszaadva.
