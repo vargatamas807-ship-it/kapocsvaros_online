@@ -3,3 +3,24 @@
 
 /* Half-tree markers: adjacent semicircles visually join into a complete tree. */
 .cell.filled,.cell.bonus-tile{position:relative;padding:13px 7px;overflow:visible}.tile-label{z-index:1;overflow-wrap:anywhere;max-width:100%;font-weight:700}.tile-edge{position:absolute;display:block;width:14px;height:7px;background:#27945b;z-index:2;pointer-events:none}.edge-north{top:-1px;left:calc(50% - 7px);border-radius:0 0 8px 8px}.edge-south{bottom:-1px;left:calc(50% - 7px);border-radius:8px 8px 0 0}.edge-east{right:-1px;top:calc(50% - 7px);width:7px;height:14px;border-radius:8px 0 0 8px}.edge-west{left:-1px;top:calc(50% - 7px);width:7px;height:14px;border-radius:0 8px 8px 0}.tile-edge.colored-edge{background:#d58b32;border:1px solid #9a5c1a}.cell.bonus-tile .tile-label{padding:3px 1px}
+
+/* Distinctive physical buoy markers and building tile colors */
+.buoy-marker{display:inline-block;width:17px;height:23px;flex:0 0 17px;position:relative;border-radius:48% 48% 42% 42%;border:2px solid #fff;box-shadow:0 1px 4px #172b3b66;vertical-align:middle}
+.buoy-marker:before{content:"";position:absolute;left:3px;right:3px;top:6px;height:3px;border-radius:4px;background:#ffffffd9}
+.buoy-kék{background:#1678d2}.buoy-narancs{background:#ed8127}.buoy-sárga{background:#e8c52c}.buoy-fehér{background:#f8fafc;border-color:#637987}
+.buoy-on-tile{position:absolute;right:4px;top:4px;z-index:4}
+.cone-cell{display:flex;align-items:center;justify-content:center;background:#e8edf0;border:1px dashed #9aaeb8}
+.building-color-0{background:#dceee9;border-color:#91c5b7;color:#174d4a}
+.building-color-1{background:#e5e9f8;border-color:#aab8df;color:#273d70}
+.building-color-2{background:#f8e6d9;border-color:#e4b18e;color:#713d20}
+.building-color-3{background:#eee5f6;border-color:#c7addc;color:#50346c}
+.building-color-4{background:#f5edcf;border-color:#ddc875;color:#655019}
+.building-color-5{background:#e2edf6;border-color:#a6c4df;color:#244c6a}
+.building-color-6{background:#f2e5e9;border-color:#d6aab8;color:#65384a}
+.mayor-pairing{display:grid;gap:12px}
+.mayor-building-card{border:1px solid #d5e0e1;border-radius:13px;padding:12px;background:#f8faf9}
+.mayor-building-card h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:1.05rem}
+.face-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.face-option{display:flex;align-items:flex-start;gap:7px;margin:0;padding:10px;border:1px solid #cbd6d8;border-radius:9px;background:#fff;font-size:.86rem;font-weight:600;line-height:1.3}
+.face-option input{width:auto;margin:2px 0 0;flex:0 0 auto;accent-color:#0d7181}
+@media(max-width:440px){.face-options{grid-template-columns:1fr}}
