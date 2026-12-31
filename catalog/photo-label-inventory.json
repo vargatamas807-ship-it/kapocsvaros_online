@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "photo-transcription-draft",
-  "source": "Four user-uploaded photographs of the two faces/sets of Kapocsváros location tiles.",
+  "source": "Four user-uploaded photographs: photos 1–2 show one face of the physical tile set; photos 3–4 show the same tiles flipped in place.",
   "observedLabelCount": 114,
   "expectedPhysicalTiles": 57,
   "expectedTileFaces": 114,
-  "pairingStatus": "unresolved",
+  "pairingStatus": "position-based-pairing-pending",
   "edgeGeometryStatus": "not_digitized",
-  "warning": "These are visual label observations grouped by photograph, not verified physical tile pairs. Do not use this file as a playable geometry catalog. Some photos may include a special/extra tile or overlapping inventory; reconcile against the physical set before assigning tile IDs.",
+  "warning": "The label inventory is a transcription draft. No physical tile IDs or edge geometries are certified. Pair only matching positions after resolving the 56-versus-58 observation discrepancy.",
   "photographs": [
     {
       "photo": "photo_1",
@@ -945,5 +945,32 @@
         }
       ]
     }
-  ]
+  ],
+  "photographRoles": [
+    {
+      "photo": "photo_1",
+      "role": "side_A_part_1",
+      "expectedPhysicalTileCount": 28
+    },
+    {
+      "photo": "photo_2",
+      "role": "side_A_part_2",
+      "expectedPhysicalTileCount": 28
+    },
+    {
+      "photo": "photo_3",
+      "role": "side_B_part_1",
+      "observedLabelCount": 29
+    },
+    {
+      "photo": "photo_4",
+      "role": "side_B_part_2",
+      "observedLabelCount": 29
+    }
+  ],
+  "observedCounts": {
+    "sideA": 56,
+    "sideB": 58
+  },
+  "reconciliationNote": "The user clarified that photos 1–2 and photos 3–4 show the same physical tiles in the same positions, with the tiles flipped. The current transcribed photo counts are 56 labels on side A and 58 on side B. Therefore do not force a 57-pair mapping: inspect image layout/overhangs and resolve two extra side-B observations before publishing physicalTileId/face pairs."
 }
