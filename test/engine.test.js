@@ -26,3 +26,13 @@ test('new location cells cannot touch a bonus tile orthogonally',()=>{
   const legal=legalTileCells(g.board);
   assert.ok(blocked.every(p=>!legal.some(q=>q.x===p.x&&q.y===p.y)));
 });
+
+test('initial city uses four distinct random location tiles removed from the deck',()=>{
+  const g=createGame([{id:'a'},{id:'b'}]);
+  const starters=g.board.filter(t=>t.starter);
+  assert.equal(starters.length,4);
+  assert.equal(new Set(starters.map(t=>t.physicalId)).size,4);
+  assert.ok(starters.every(t=>t.faces.includes(t.name)));
+  assert.ok(starters.every(t=>!g.deck.some(d=>d.physicalId===t.physicalId)));
+  assert.equal(g.board.find(t=>t.name==='Városháza')?.x,0);
+});
