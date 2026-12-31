@@ -50,12 +50,21 @@ test('bonus coloured edge blocks only the directly adjacent location cell',()=>{
   assert.ok(legal.some(p=>p.x===3&&p.y===0),'cells farther away are not blocked by a full row/column wall');
 });
 
-test('bonus tile cannot face its coloured edge toward an existing city tile',()=>{
-  const board=[{x:0,y:0,name:'A'}];
-  assert.ok(legalBonusCells(board,0).some(p=>p.x===1&&p.y===0));
-  assert.ok(!legalBonusCells(board,2).some(p=>p.x===1&&p.y===0));
+test('bonus tile coloured side never touches an existing tile in any rotation',()=>{
+  for(let rotation=0;rotation<4;rotation++){
+    const side=['east','south','west','north'][rotation];
+    const delta={east:[1,0],south:[0,1],west:[-1,0],north:[0,-1]}[side];
+    const candidate={x:2,y:2};
+    const anchor={x:2,y:1,name:'anchor'};
+    const blockedNeighbor={x:candidate.x+delta[0],y:candidate.y+delta[1],name:'blocked neighbor'};
+    const board=[anchor,blockedNeighbor];
+    assert.ok(!legalBonusCells(board,rotation).some(p=>p.x===candidate.x&&p.y===candidate.y),'rotation '+rotation+' must keep the coloured side clear');
+  }
 });
-
+test('new bonus tile cannot be placed on an existing bonus coloured-side cell',()=>{
+  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'}];
+  assert.ok(!legalBonusCells(board,0).some(p=>p.x===2&&p.y===0));
+});
 test('exact tree scorer counts only matching half-tree edges',()=>{
   const board=[{x:0,y:0,edgeTrees:{east:true}},{x:1,y:0,edgeTrees:{west:true}}];
   assert.deepEqual(scoreTreeEdges(board),{score:1,complete:true,unknownEdges:0,connections:1});
