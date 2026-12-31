@@ -18,6 +18,23 @@ export function placeUnmatchedTile(g,actor,tileId,x,y){if(g.phase!=='placement'|
 export function calculateFinalScore(g){return g.board.reduce((sum,t)=>sum+(Number(t.trees)||0),0);}
 export function nextRound(g){if(g.phase!=='round-complete')throw Error('A forduló még nincs lezárva.');if(g.round===MAX_ROUNDS){const n=structuredClone(g);n.score=calculateFinalScore(n);n.finalScoreCalculated=true;n.phase='finished';n.message='Vége a hatodik fordulónak! A város végső pontszáma elkészült.';return n;}const n=structuredClone(g);n.round++;n.mayor=g.deputy;n.deputy=(n.mayor+1)%n.players.length;n.phase='cones';n.drawn=[];n.message='Az alpolgármester helyezze le a bójákat.';return n;}
 export function aiCones(g){const cells=shuffle(legalCells(g.board)),count=g.bonus?4:3;return cells.slice(0,count).map((p,slot)=>({...p,slot}));}
-export function aiMayor(g){const tiles=[...g.drawn].sort((a,b)=>a.name.localeCompare(b.name,'hu'));return [...g.cones].sort((a,b)=>a.slot-b.slot).map((c,i)=>({slot:c.slot,tileId:tiles[i].id}));}
-export function aiGuess(g){const tiles=shuffle(g.drawn);return [...g.cones].sort((a,b)=>a.slot-b.slot).map((c,i)=>({slot:c.slot,tileId:tiles[i].id}));}
+const SEMANTIC_GROUPS=[
+['sport',['stadion','edzoterem','grund','jatszoter','boxklub','minigolf','uszoda','park','gordeszk','sport']],
+['food',['etterem','kavezo','kocsma','sorozo','pekseg','fagylalt','hot dog','halarus','piac','vegyesbolt','cirkusz','kabar','vendeglo']],
+['health',['korhaz','klinika','gyogyszertar','mentalhigienes','drog ambulancia','csaladsegito','allatmenhely']],
+['culture',['mozi','opera','filmsudio','konyvtar','muzeum','galeria','kiallito','szobor','szinhaz','kulturalis','tarsasjatek']],
+['religion',['templom','zsinagoga','mecset','buddhista']],
+['transport',['vasut','busz','benzinkut','utazasi','turistakozpont','kemping','allomas']],
+['business',['bank','irodahaz','adohivatal','kaszino','outlet','uzleti','modellugynokseg','partszekhaz','ekszerbolt','garazs']],
+['public',['rendorseg','birosag','posta','tuzoltosag','varoshaza','munkaugyi','hivatal','nagykovetseg']],
+['nature',['kert','to','park','obszervatorium','fuveszkert','allat','szantofold','akvarium']],
+['industry',['gyar','muhely','banya','hulladek','szappan','nyomda','szerkesztoseg','televizio','5g']]
+];
+const normalize=s=>String(s||'').toLocaleLowerCase('hu').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+const tokens=s=>normalize(s).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['egy','egyik','kozpont','kozponti','szoba'].includes(w));
+function semanticAffinity(a,b){const na=normalize(a),nb=normalize(b);let score=0;for(const [,words] of SEMANTIC_GROUPS){const aa=words.some(w=>na.includes(normalize(w))),bb=words.some(w=>nb.includes(normalize(w)));if(aa&&bb)score+=5;}const ta=new Set(tokens(a));for(const w of tokens(b))if(ta.has(w))score+=3;return score;}
+function affinity(g,cone,tileName){const neighbors=g.board.filter(t=>adjacent(t,cone));return neighbors.reduce((sum,t)=>sum+semanticAffinity(tileName,t.name),0);}
+function bestAssignment(g,faceOptions=false){const cones=[...g.cones].sort((a,b)=>a.slot-b.slot),options=g.drawn.map(t=>faceOptions?(t.faces||[t.name]).map((name,faceIndex)=>({tileId:t.id,faceIndex,name})): [{tileId:t.id,faceIndex:t.faceIndex||0,name:t.name}]);let best=null;function visit(i,used,pairs,score){if(i===cones.length){if(!best||score>best.score||(score===best.score&&Math.random()<0.5))best={pairs:[...pairs],score};return;}const cone=cones[i];for(let ti=0;ti<options.length;ti++){if(used.has(ti))continue;for(const opt of options[ti]){used.add(ti);pairs.push({slot:cone.slot,tileId:opt.tileId,faceIndex:opt.faceIndex});visit(i+1,used,pairs,score+affinity(g,cone,opt.name));pairs.pop();used.delete(ti);}}}visit(0,new Set(),[],0);return best?.pairs||[];}
+export function aiMayor(g){return bestAssignment(g,true);}
+export function aiGuess(g){return bestAssignment(g,false);}
 export function aiPlacement(g){const work=structuredClone(g),moves=[];while(work.pendingTiles.length){const t=work.pendingTiles[0],p=shuffle(legalTileCells(work.board))[0];if(!p)break;moves.push({tileId:t.id,x:p.x,y:p.y});work.board.push({...t,x:p.x,y:p.y,trees:treeEstimate(work.board,p)});work.pendingTiles.shift();}return moves;}
