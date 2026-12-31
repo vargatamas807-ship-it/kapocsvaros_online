@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {scoreTreeEdges} from '../src/game/tree-scoring.js';
-import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess,reveal,nextRound,placeUnmatchedTile,aiMayor,aiGuess,legalBonusCells,placeBonusTile} from '../src/game/engine.js';
+import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess,reveal,nextRound,placeUnmatchedTile,aiMayor,aiGuess,aiPlacement,legalBonusCells,placeBonusTile} from '../src/game/engine.js';
 import {PHYSICAL_TILES,CITY_HALL_EDGE_TREES} from '../src/game/tile-catalog.js';
 import {BONUS_TILES} from '../src/game/bonus-catalog.js';
 function setup(){let g=createGame([{id:'a',name:'A'},{id:'b',name:'B'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);return drawRound(g);}
@@ -143,3 +143,7 @@ test('randomized six-round games never stall across perfect and failed matches',
     assert.equal(g.finalScoreCalculated,true);
   }
 });
+
+test('AI can place every unmatched tile without stalling',()=>{let g=setup();g=finishRound(g,false);const actor=g.players[g.mayor].id,moves=aiPlacement(g);assert.equal(moves.length,g.pendingTiles.length);for(const move of moves){assert.ok(legalTileCells(g.board).some(p=>p.x===move.x&&p.y===move.y));g=placeUnmatchedTile(g,actor,move.tileId,move.x,move.y);}assert.equal(g.phase,'round-complete');assert.equal(g.pendingTiles.length,0);});
+
+test('rotated bonus coloured edge does not score a tree',()=>{const result=scoreTreeEdges([{x:0,y:0,isBonus:true,blockedSide:'south',rotation:1,edgeTrees:{north:true,east:true,south:true,west:true}},{x:0,y:1,edgeTrees:{north:true,south:true,east:true,west:true}}]);assert.equal(result.score,0);assert.equal(result.complete,true);});
