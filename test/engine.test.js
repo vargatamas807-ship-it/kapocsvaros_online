@@ -43,3 +43,9 @@ test('bonus coloured edge blocks its entire row or column ray',()=>{
   assert.ok(!legal.some(p=>p.y===0&&p.x>1),'all future cells east of the coloured edge in its row are blocked');
   assert.ok(legal.some(p=>p.x===1&&p.y===1),'the non-coloured south edge remains usable');
 });
+
+test('bonus tile cannot face its coloured edge toward an existing city tile',()=>{
+  const board=[{x:0,y:0,name:'A'}];
+  assert.ok(legalBonusCells(board,0).some(p=>p.x===1&&p.y===0));
+  assert.ok(!legalBonusCells(board,2).some(p=>p.x===1&&p.y===0));
+});
