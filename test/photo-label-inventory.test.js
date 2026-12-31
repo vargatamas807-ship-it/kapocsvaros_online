@@ -21,14 +21,14 @@ test('every observation has a unique stable ID and a visible label', () => {
   for (const entry of entries) {
     assert.equal(typeof entry.label, 'string');
     assert.ok(entry.label.trim().length > 0);
-    assert.equal(entry.physicalTileId, null);
-    assert.equal(entry.face, null);
+    assert.match(entry.physicalTileId, /^G(?:28|29)-\d{2}$/);
+    assert.ok(entry.face === 0 || entry.face === 1);
     assert.equal(entry.edges, null);
   }
 });
 
 test('unverified observations cannot masquerade as a playable tile catalog', () => {
-  assert.equal(inventory.pairingStatus, 'photo-pairs-confirmed-position-mapping-pending');
+  assert.equal(inventory.pairingStatus, 'paired_by_user_confirmed_photo_position');
   assert.equal(inventory.edgeGeometryStatus, 'not_digitized');
   assert.equal(inventory.status, 'photo-transcription-draft');
 });

@@ -1,5 +1,6 @@
 import { PHYSICAL_TILES } from './tile-catalog.js';
 import { BONUS_TILES } from './bonus-catalog.js';
+import { scoreTreeEdges } from './tree-scoring.js';
 export const MAX_ROUNDS=6;
 export const LOCATIONS=PHYSICAL_TILES.map(t=>t.faces[0]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
