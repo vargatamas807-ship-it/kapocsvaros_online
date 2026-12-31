@@ -5,9 +5,9 @@
   "observedLabelCount": 114,
   "expectedPhysicalTiles": 57,
   "expectedTileFaces": 114,
-  "pairingStatus": "photo-pairs-confirmed-position-mapping-pending",
+  "pairingStatus": "paired_by_user_confirmed_photo_position",
   "edgeGeometryStatus": "not_digitized",
-  "warning": "The four photos form two confirmed opposite-face groups (28 and 29 tiles). The individual face labels have not yet been paired by exact photographed position, and no edge geometries are certified.",
+  "warning": "The user confirmed that photos 1–2 and photos 3–4 show the same physical tiles flipped in the same positions. Face pairing follows that confirmed position mapping. No edge geometries are certified yet.",
   "photographs": [
     {
       "photo": "photo_1",
