@@ -1,184 +1,34 @@
-const SUPABASE_URL_KEY = 'kv_supabase_url';
-const SUPABASE_ANON_KEY = 'kv_supabase_anon';
+import {createGame,beginRound,placeCone,mayorChoose,submitGuesses,resolveRound,nextRound,legalConeCells,aiCones,aiMayor,aiGuess,scoreRowsColumns} from './src/game/engine.js';
+const $=id=>document.getElementById(id),show=id=>$(id).classList.remove('hidden'),hide=id=>$(id).classList.add('hidden');
+let sb=null,channel=null,roomCode=null,playerId=crypto.randomUUID(),playerName='Játékos',game=null,online=false,aiOwner=null;
+const config=()=>({url:localStorage.getItem('kv_url')||'',key:localStorage.getItem('kv_key')||''});
+function status(s){$('status').textContent=s;}
+async function connect(){const c=config();if(!c.url||!c.key){status('Előbb add meg a Supabase projekt URL-jét és publikus kulcsát.');return false;}try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=createClient(c.url,c.key);return true;}catch(e){status('Supabase hiba: '+e.message);return false;}}
+function setGame(g){game=g;render();advanceAi();}
+async function sendState(){if(!online||!channel||!game)return;const r=await channel.send({type:'broadcast',event:'game-state',payload:{state:game,from:playerId,aiOwner}});if(r!=='ok')$('roomStatus').textContent='A szinkronizálás nem sikerült. Ellenőrizd a kapcsolatot.';}
+function mutate(fn){try{setGame(fn(structuredClone(game)));sendState();}catch(e){$('message').textContent=e.message;}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderBoard(){const b=game.board, minX=Math.min(...b.map(t=>t.x),-2),maxX=Math.max(...b.map(t=>t.x),2),minY=Math.min(...b.map(t=>t.y),-2),maxY=Math.max(...b.map(t=>t.y),2);$('board').style.gridTemplateColumns=`repeat(${maxX-minX+1},minmax(58px,1fr))`;$('board').innerHTML='';const by=new Map(b.map(t=>[`${t.x},${t.y}`,t]));for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){const t=by.get(`${x},${y}`);const d=document.createElement('div');d.className='cell'+(t?' filled':' empty');if(t)d.innerHTML=`<b>${esc(t.name)}</b><small>${t.trees||0} fa</small>`;else d.innerHTML='·';$('board').append(d);}}
+function render(){if(!game)return;hide('setup');hide('room');show('game');$('phaseTitle').textContent=`${game.round}. / 6. forduló`;$('score').textContent=game.score;$('message').textContent=game.message;const mayor=game.players[game.mayorIndex],deputy=game.players[game.deputyIndex];$('role').textContent=`Polgármester: ${mayor.name} · Alpolgármester: ${deputy.name} · Szakasz: ${({cones:'Bóják elhelyezése',mayor:'Titkos párosítás',discussion:'Közös tipp',reveal:'Felfedés', 'round-complete':'Forduló lezárva',finished:'Játék vége'})[game.phase]}`;renderBoard();renderControls();$('log').innerHTML=game.roundLog.slice().reverse().map(x=>`<p>${x.round}. forduló: ${x.perfect?'tökéletes egyezés':'nem teljes egyezés'} · ${x.points} fa</p>`).join('');}
+function button(label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;$('controls').append(b);return b;}
+function renderControls(){const c=$('controls');c.innerHTML='';const me=game.players.find(p=>p.id===playerId),mayor=game.players[game.mayorIndex],deputy=game.players[game.deputyIndex];
+ if(game.phase==='cones'&&me?.id===deputy.id){let slot=game.cones.length;const cells=legalConeCells(game.board);const sel=document.createElement('div');sel.className='choicegrid';sel.innerHTML=`<p><b>${slot+1}. bója</b> – válassz egy szabad, oldalról kapcsolódó mezőt:</p>`;cells.slice(0,40).forEach(p=>{const b=document.createElement('button');b.className='secondary';b.textContent=`${p.x}, ${p.y}`;b.onclick=()=>mutate(g=>{let n=placeCone(g,playerId,slot,p.x,p.y);if(n.phase==='mayor'){n=beginRound(n);}return n;});sel.append(b);});c.append(sel);}
+ if(game.phase==='mayor'&&me?.id===mayor.id){const wrap=document.createElement('div');wrap.innerHTML='<p><b>Titkos döntés:</b> rendelj minden bójához egy különböző helyszínlapkát.</p>';const selects=[];game.cones.forEach(cone=>{const l=document.createElement('label');l.textContent=`${cone.color} bója`;const s=document.createElement('select');game.drawn.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name;s.append(o);});l.append(s);wrap.append(l);selects.push({slot:cone.slot,s});});button('Párosítás véglegesítése',()=>mutate(g=>mayorChoose(g,playerId,selects.map(x=>({slot:x.slot,tileId:x.s.value})))));c.append(wrap);}
+ if(game.phase==='discussion'&&me?.id!==mayor.id){const wrap=document.createElement('div');wrap.innerHTML='<p><b>Közös tipp:</b> melyik helyszín melyik bójához tartozik?</p>';const selects=[];game.cones.forEach(cone=>{const l=document.createElement('label');l.textContent=`${cone.color} bója`;const s=document.createElement('select');game.drawn.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name;s.append(o);});l.append(s);wrap.append(l);selects.push({slot:cone.slot,s});});button('Tipp leadása',()=>mutate(g=>submitGuesses(g,playerId,selects.map(x=>({slot:x.slot,tileId:x.s.value})))));c.append(wrap);}
+ if(game.phase==='reveal'){button('Eredmény felfedése és lapkák lerakása',()=>mutate(resolveRound));}
+ if(game.phase==='round-complete'){button(game.round===6?'Végeredmény':'Következő forduló',()=>mutate(g=>beginRound(nextRound(g))));}
+ if(game.phase==='finished'){const s=scoreRowsColumns(game);const p=document.createElement('p');p.className='result';p.textContent=`Végeredmény: ${s.total} fa-pont. A pontszám közelítő, mert a lapkák faikon-geometriája még nincs digitalizálva.`;c.append(p);}
+ if(game.phase==='cones'&&me?.id!==deputy.id)c.insertAdjacentHTML('beforeend','<p class="hint">Várakozás az alpolgármester bójáira…</p>');if(game.phase==='mayor'&&me?.id!==mayor.id)c.insertAdjacentHTML('beforeend','<p class="hint">A polgármester titokban párosítja a lapkákat…</p>');if(game.phase==='discussion'&&me?.id===mayor.id)c.insertAdjacentHTML('beforeend','<p class="hint">Várakozás a közös tippre…</p>');}
+function makePlayers(humans,aiCount){const list=Array.isArray(humans)&&humans.length?humans:[{id:playerId,name:playerName}];const p=list.map(h=>({id:h.id,name:h.name||'Játékos',kind:'human'}));for(let i=0;i<aiCount&&p.length<6;i++)p.push({id:`ai-${i+1}`,name:`Gép ${i+1}`,kind:'ai'});while(p.length<2)p.push({id:'ai-extra',name:'Gép',kind:'ai'});return p.slice(0,6);}
+function start(players){aiOwner=playerId;let g=createGame(players);g=beginRound(g);setGame(g);sendState();}
+$('saveConfig').onclick=()=>{localStorage.setItem('kv_url',$('sbUrl').value.trim().replace(/\/$/,''));localStorage.setItem('kv_key',$('sbKey').value.trim());status('Supabase beállítások elmentve ezen az eszközön.');};
+$('localStart').onclick=()=>{playerName=$('playerName').value.trim()||'Játékos';online=false;start(makePlayers(1,Number($('aiCount').value)));};
+async function enterRoom(code){roomCode=code.toUpperCase();$('roomTitle').textContent='Szobakód: '+roomCode;hide('setup');show('room');channel=sb.channel('kv:'+roomCode,{config:{presence:{key:playerId},broadcast:{self:false}}});channel.on('presence',{event:'sync'},()=>{const ps=Object.values(channel.presenceState()).flat();$('players').innerHTML=ps.map(p=>`<li>${esc(p.name)}</li>`).join('');});channel.on('broadcast',{event:'game-state'},p=>{if(p.payload?.from!==playerId&&p.payload?.state){aiOwner=p.payload.aiOwner||aiOwner;setGame(p.payload.state);}});channel.on('broadcast',{event:'game-start'},p=>{if(p.payload?.state){aiOwner=p.payload.aiOwner||p.payload.from||aiOwner;setGame(p.payload.state);}});channel.on('broadcast',{event:'game-request'},p=>{if(p.payload?.from!==playerId&&game&&aiOwner===playerId)sendState();});channel.subscribe(async s=>{if(s==='SUBSCRIBED'){await channel.track({id:playerId,name:playerName});$('roomStatus').textContent='Csatlakozva. A szobában lévők bármelyike elindíthatja a játékot.';channel.send({type:'broadcast',event:'game-request',payload:{from:playerId}});}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')$('roomStatus').textContent='Kapcsolódási hiba – ellenőrizd a Supabase projektet és a hálózatot.';});}
+$('createRoom').onclick=async()=>{playerName=$('playerName').value.trim()||'Játékos';if(!await connect())return;online=true;await enterRoom(Math.random().toString(36).slice(2,8).toUpperCase());};
+$('joinRoom').onclick=async()=>{playerName=$('playerName').value.trim()||'Játékos';const code=$('roomCode').value.trim();if(code.length<4){status('Adj meg legalább négy karakteres szobakódot.');return;}if(!await connect())return;online=true;await enterRoom(code);};
+$('startGame').onclick=()=>{const humans=Object.values(channel.presenceState()).flat().map(p=>({id:p.id,name:p.name}));const players=makePlayers(humans,Number($('aiCount').value));let g=createGame(players);g=beginRound(g);aiOwner=playerId;setGame(g);channel.send({type:'broadcast',event:'game-start',payload:{state:g,from:playerId,aiOwner:playerId}});};
+$('copyInvite').onclick=async()=>{const text=`Kapocsvaros online — szobakód: ${roomCode}a`;try{await navigator.clipboard.writeText(text);$('roomStatus').textContent='Meghívó másolva.';}catch{$('roomStatus').textContent=text;}};
+$('leaveGame').onclick=()=>{game=null;if(channel)channel.unsubscribe();channel=null;online=false;show('setup');hide('game');};
+if(config().url)$('sbUrl').value=config().url;if(config().key)$('sbKey').value=config().key;
 
-const $ = id => document.getElementById(id);
-const show = id => $(id).classList.remove('hidden');
-const hide = id => $(id).classList.add('hidden');
-
-let supabase = null;
-let channel = null;
-let roomCode = null;
-let playerId = crypto.randomUUID();
-let playerName = '';
-let isHost = false;
-
-function setStatus(message) {
-  $('status').textContent = message;
-}
-
-async function connect() {
-  let url = localStorage.getItem(SUPABASE_URL_KEY) || '';
-  let key = localStorage.getItem(SUPABASE_ANON_KEY) || '';
-
-  if (!url || !key) {
-    url = prompt('Supabase Project URL:');
-    if (!url) return false;
-
-    key = prompt('Supabase publishable key:');
-    if (!key) return false;
-
-    url = url.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '');
-
-    localStorage.setItem(SUPABASE_URL_KEY, url);
-    localStorage.setItem(SUPABASE_ANON_KEY, key);
-  }
-
-  try {
-    const { createClient } = await import(
-      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-    );
-
-    supabase = createClient(url, key);
-    return true;
-  } catch (error) {
-    alert('Kapcsolódási hiba: ' + error.message);
-    return false;
-  }
-}
-
-function makeCode() {
-  return Math.random().toString(36).substring(2, 8).toUpperCase();
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]);
-}
-
-function renderPlayers() {
-  if (!channel) return;
-
-  const state = channel.presenceState();
-  const players = Object.values(state).flat();
-
-  $('players').innerHTML = players
-    .map(player => `<li>${escapeHtml(player.name || 'Játékos')}</li>`)
-    .join('') || '<li>Várakozás játékosokra...</li>';
-}
-
-function showGame() {
-  show('game');
-  $('roomStatus').textContent = 'A játék elkezdődött!';
-}
-
-async function enterRoom(code) {
-  roomCode = code.toUpperCase();
-
-  $('roomTitle').textContent = 'Szobakód: ' + roomCode;
-
-  hide('lobby');
-  show('room');
-
-  $('roomStatus').textContent = 'Kapcsolódás...';
-  $('startGame').disabled = false;
-
-  $('roomStatus').textContent = 'A szobában lévők bármelyike elindíthatja a játékot.';
-
-  channel = supabase.channel('room:' + roomCode, {
-    config: {
-      presence: { key: playerId },
-      broadcast: { self: false }
-    }
-  });
-
-  channel.on('presence', { event: 'sync' }, renderPlayers);
-
-  channel.on('broadcast', { event: 'game-start' }, payload => {
-    showGame();
-  });
-
-  channel.subscribe(async state => {
-    if (state === 'SUBSCRIBED') {
-      await channel.track({
-        id: playerId,
-        name: playerName,
-        host: isHost,
-        joined_at: new Date().toISOString()
-      });
-
-      renderPlayers();
-
-      $('roomStatus').textContent = 'Csatlakoztál! A szobában lévők bármelyike elindíthatja a játékot.';
-    }
-
-    if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') {
-      $('roomStatus').textContent =
-        'Kapcsolódási hiba. Ellenőrizd a Supabase beállításait.';
-    }
-  });
-}
-
-$('createRoom').addEventListener('click', async () => {
-  playerName = $('playerName').value.trim() || 'Játékos';
-  isHost = true;
-
-  if (!await connect()) return;
-
-  await enterRoom(makeCode());
-});
-
-$('joinRoom').addEventListener('click', async () => {
-  playerName = $('playerName').value.trim() || 'Játékos';
-  isHost = false;
-
-  const code = $('roomCode').value.trim();
-
-  if (code.length < 4) {
-    setStatus('Adj meg egy érvényes szobakódot!');
-    return;
-  }
-
-  if (!await connect()) return;
-
-  await enterRoom(code);
-});
-
-$('copyInvite').addEventListener('click', async () => {
-  const invite = 'Kapocsváros szobakód: ' + roomCode;
-
-  try {
-    await navigator.clipboard.writeText(invite);
-    $('roomStatus').textContent = 'A meghívó szövege másolva!';
-  } catch {
-    $('roomStatus').textContent = invite;
-  }
-});
-
-$('startGame').addEventListener('click', async () => {
-  if (!channel) return;
-
-  const result = await channel.send({
-    type: 'broadcast',
-    event: 'game-start',
-    payload: {
-      started: true,
-      roomCode,
-      startedBy: playerId
-    }
-  });
-
-  if (result === 'ok') {
-    showGame();
-  } else {
-    $('roomStatus').textContent = 'Nem sikerült elindítani a játékot.';
-  }
-});
-
-if (location.hash.startsWith('#room=')) {
-  $('roomCode').value = location.hash.slice(6).toUpperCase();
-}
+let aiTimer=null;function advanceAi(){if(!game||!aiOwner||aiOwner!==playerId)return;const actor=game.phase==='cones'?game.players[game.deputyIndex]:game.phase==='mayor'?game.players[game.mayorIndex]:game.phase==='discussion'?game.players.find(p=>p.id!==game.players[game.mayorIndex].id):null;if(!actor||actor.kind!=='ai')return;if(aiTimer)clearTimeout(aiTimer);aiTimer=setTimeout(()=>{try{if(game.phase==='cones'){let g=game;for(const c of aiCones(g))g=placeCone(g,actor.id,c.slot,c.x,c.y);g=beginRound(g);setGame(g);sendState();}else if(game.phase==='mayor'){setGame(mayorChoose(game,actor.id,aiMayor(game)));sendState();}else if(game.phase==='discussion'){setGame(submitGuesses(game,actor.id,aiGuess(game)));sendState();}}catch(e){$('message').textContent='AI hiba: '+e.message;}},500);}
