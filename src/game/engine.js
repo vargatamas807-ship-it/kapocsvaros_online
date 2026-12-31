@@ -21,4 +21,4 @@ export function nextRound(g){if(g.phase!=='round-complete')throw Error('A fordul
 export function aiCones(g){const cells=shuffle(legalCells(g.board)),count=g.bonus?4:3;return cells.slice(0,count).map((p,slot)=>({...p,slot}));}
 export function aiMayor(g){const tiles=[...g.drawn].sort((a,b)=>a.name.localeCompare(b.name,'hu'));return [...g.cones].sort((a,b)=>a.slot-b.slot).map((c,i)=>({slot:c.slot,tileId:tiles[i].id}));}
 export function aiGuess(g){const tiles=shuffle(g.drawn);return [...g.cones].sort((a,b)=>a.slot-b.slot).map((c,i)=>({slot:c.slot,tileId:tiles[i].id}));}
-export function aiPlacement(g){const cells=shuffle(legalTileCells(g.board));return g.pendingTiles.map((t,i)=>({tileId:t.id,...cells[i]}));}
+export function aiPlacement(g){const work=structuredClone(g),moves=[];while(work.pendingTiles.length){const t=work.pendingTiles[0],p=shuffle(legalTileCells(work.board))[0];if(!p)break;moves.push({tileId:t.id,x:p.x,y:p.y});work.board.push({...t,x:p.x,y:p.y,trees:treeEstimate(work.board,p)});work.pendingTiles.shift();}return moves;}
