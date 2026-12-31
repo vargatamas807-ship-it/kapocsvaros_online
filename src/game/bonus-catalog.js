@@ -1,2 +1,0 @@
-export const BONUS_TILES = [{"id":"BONUS-GREEN","color":"zöld","faces":["Marhafarm","Erdő"]},{"id":"BONUS-PURPLE","color":"lila","faces":["Repülőtér","Űrkikötő"]},{"id":"BONUS-BLUE","color":"kék","faces":["Kikötő","Szabadstrand"]},{"id":"BONUS-ORANGE","color":"narancs","faces":["Szomszédos ország","Autópálya"]},{"id":"BONUS-BROWN","color":"barna","faces":["Hegyvidék","Aktív vulkán"]},{"id":"BONUS-YELLOW","color":"sárga","faces":["Szántóföld","Atomerőmű"]}];
-export const BONUS_TILE_COUNT = BONUS_TILES.length;

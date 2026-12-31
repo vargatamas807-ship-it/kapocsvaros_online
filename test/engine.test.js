@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess,reveal,nextRound,placeUnmatchedTile,aiMayor,aiGuess} from '../src/game/engine.js';
+import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess,reveal,nextRound,placeUnmatchedTile,aiMayor,aiGuess,legalBonusCells,placeBonusTile} from '../src/game/engine.js';
 import {PHYSICAL_TILES} from '../src/game/tile-catalog.js';
 function setup(){let g=createGame([{id:'a',name:'A'},{id:'b',name:'B'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);return drawRound(g);}
-function finishRound(g,allCorrect=true){if(!g.cones.length){for(const [i,p] of legalCells(g.board).slice(0,g.bonus?4:3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);g=drawRound(g);}const mayor=g.players[g.mayor].id,other=g.players.find(p=>p.id!==mayor).id;g=mayorChoose(g,mayor,g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id})));const pairs=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[allCorrect?i:(i+1)%g.drawn.length].id}));g=guess(g,other,pairs);return reveal(g);}
+function finishRound(g,allCorrect=true){if(!g.cones.length){for(const [i,p] of legalCells(g.board).slice(0,g.bonus?4:3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);g=drawRound(g);}const mayor=g.players[g.mayor].id,other=g.players.find(p=>p.id!==mayor).id;g=mayorChoose(g,mayor,g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id})));const pairs=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[allCorrect?i:(i+1)%g.drawn.length].id}));g=guess(g,other,pairs);g=reveal(g);if(g.phase==='bonus-placement'){const p=legalBonusCells(g.board)[0];g=placeBonusTile(g,mayor,p.x,p.y,0);}return g;}
 test('six-round flow and final score only after round six',()=>{let g=setup();for(let i=0;i<6;i++){g=finishRound(g,true);assert.equal(g.score,0);assert.equal(g.finalScoreCalculated,false);if(i<5)g=nextRound(g);}g=nextRound(g);assert.equal(g.phase,'finished');assert.equal(g.finalScoreCalculated,true);assert.equal(g.score,g.board.reduce((s,t)=>s+(t.trees||0),0));});
 test('rejects invalid cone placement',()=>{const g=createGame([{id:'a'},{id:'b'}]);assert.throws(()=>putCone(g,'b',0,9,9));});
 test('rejects guesses with unknown slots or tiles',()=>{let g=setup();g=mayorChoose(g,'a',g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id})));const valid=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id}));assert.throws(()=>guess(g,'b',[...valid.slice(0,2),{slot:2,tileId:'not-in-deck'}]));assert.throws(()=>guess(g,'b',[...valid.slice(0,2),{slot:9,tileId:g.drawn[2].id}]));});
@@ -11,3 +11,18 @@ test('unmatched location tiles are placed by mayor on corner-only cells',()=>{le
 
 test('AI makes complete, unique physical-tile and face assignments',()=>{let g=createGame([{id:'a'},{id:'b'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,'b',i,p.x,p.y);g=drawRound(g);const plan=aiMayor(g);assert.equal(plan.length,3);assert.equal(new Set(plan.map(p=>p.tileId)).size,3);assert.ok(plan.every(p=>p.faceIndex===0||p.faceIndex===1));g=mayorChoose(g,'a',plan);const answer=aiGuess(g);assert.equal(answer.length,3);assert.equal(new Set(answer.map(p=>p.tileId)).size,3);});
 test('playable physical catalog contains 57 two-sided tiles',()=>{assert.equal(PHYSICAL_TILES.length,57);assert.equal(new Set(PHYSICAL_TILES.map(t=>t.id)).size,57);assert.equal(PHYSICAL_TILES.reduce((n,t)=>n+t.faces.length,0),114);assert.ok(PHYSICAL_TILES.every(t=>t.faces.length===2&&t.faces.every(x=>typeof x==='string'&&x.length>0)));});
+
+test('perfect round unlocks white buoy and adds one two-sided bonus tile',()=>{
+  let g=setup();g=finishRound(g,true);
+  assert.equal(g.bonus,true);
+  assert.equal(g.bonusTiles.length,1);
+  assert.equal(g.board.filter(t=>t.isBonus).length,1);
+  assert.equal(g.phase,'round-complete');
+});
+test('new location cells cannot touch a bonus tile orthogonally',()=>{
+  let g=setup();g=finishRound(g,true);
+  const bonus=g.board.find(t=>t.isBonus);assert.ok(bonus);
+  const blocked=[{x:bonus.x+1,y:bonus.y},{x:bonus.x-1,y:bonus.y},{x:bonus.x,y:bonus.y+1},{x:bonus.x,y:bonus.y-1}];
+  const legal=legalTileCells(g.board);
+  assert.ok(blocked.every(p=>!legal.some(q=>q.x===p.x&&q.y===p.y)));
+});

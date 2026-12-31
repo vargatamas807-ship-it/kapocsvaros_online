@@ -13,9 +13,9 @@
 - Online szobák: a játékot indító böngésző hostként ellenőrzi a játékfázisokat és szerepköröket, a többi kliens parancsokat küld; verziózott állapotszinkron és alap újracsatlakozási állapot-visszaállítás.
 
 ## Még nem tekinthető teljesen szabályhűnek
-- A 114 helyszínlapka-oldal és a 12 bónuszlapka-oldal felirata katalogizálva van. A helyszínlapkák 456 élének út-/fa-geometriája azonban nincs hitelesítve.
+- A 114 lapkaoldal felirata össze van párosítva a felhasználó által megerősített fotópozíciók szerint. A 456 él út-/fa-geometriája azonban nincs digitalizálva.
 - Emiatt a fa-pontszámot csak a hatodik forduló után számoljuk, de jelenleg közelítő szomszédsági becslésből; ez nem helyettesíti a nyomtatott faikonok pontos számlálását.
-- A 6 kétoldalas bónuszlapka felirata a felhasználó fotói alapján rögzítve (12 oldal). A 4 bója két, négy darabos szerepkészletként jelenik meg: a polgármester titkos hozzárendeléséhez, illetve a játékosok tippjéhez használt jelölők; ezek nem külön építési területlapkák. A bónuszlapkák teljes elhelyezési és pontozási folyamata még integrálandó.
+- A 8 építési terület-lapka és 6 bónuszlapka teljes, vizuálisan hitelesített készlete és minden speciális szabálya még nincs reprodukálva.
 - A felület kattintható táblát használ, de a fizikai lapkák eredeti grafikai oldala és forgatása még nincs teljesen visszaadva.
 - Az online host még mindig egy játékos böngészője, nem szerver. Nincs Supabase RPC/RLS alapú szerveroldali jogosultság-ellenőrzés vagy közös adatbázisba történő tartós mentés. A host kiesésekor nincs automatikus hostátvétel.
 - Két külön telefonon, valós Supabase-projekttel végzett éles teszt még nem történt.
