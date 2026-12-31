@@ -6,7 +6,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const key=(x,y)=>x+','+y;
 export const adjacent=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1;
 export const diagonal=(a,b)=>Math.abs(a.x-b.x)===1&&Math.abs(a.y-b.y)===1;
-export function legalCells(board){const s=new Set();for(const t of board)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=t.x+dx,y=t.y+dy;if(!board.some(q=>q.x===x&&q.y===y))s.add(key(x,y));}return [...s].map(k=>{const [x,y]=k.split(',').map(Number);return{x,y};}).filter(p=>!board.some(t=>t.isBonus&&adjacent(t,p)));}
+export function legalCells(board){const s=new Set();for(const t of board)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=t.x+dx,y=t.y+dy;if(!board.some(q=>q.x===x&&q.y===y))s.add(key(x,y));}return [...s].map(k=>{const [x,y]=k.split(',').map(Number);return{x,y};}).filter(p=>!bonusBlockedCells(board).some(q=>q.x===p.x&&q.y===p.y));}
 const SIDES=['north','east','south','west'];
 const sideDelta={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]};
 const rotateSide=(side,turns=0)=>SIDES[(SIDES.indexOf(side)+((turns%4)+4)%4)%4];
