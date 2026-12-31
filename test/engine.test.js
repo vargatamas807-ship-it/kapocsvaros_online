@@ -36,3 +36,10 @@ test('location tile may touch non-coloured bonus edges but not the coloured edge
   assert.ok(!legal.some(p=>p.x===2&&p.y===0),'the marked east side must stay clear');
   assert.ok(legal.some(p=>p.x===1&&p.y===1),'a non-blocked bonus edge may be touched if the tile is diagonal to a location');
 });
+
+test('bonus coloured edge blocks its entire row or column ray',()=>{
+  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'}];
+  const legal=legalTileCells(board);
+  assert.ok(!legal.some(p=>p.y===0&&p.x>1),'all future cells east of the coloured edge in its row are blocked');
+  assert.ok(legal.some(p=>p.x===1&&p.y===1),'the non-coloured south edge remains usable');
+});
