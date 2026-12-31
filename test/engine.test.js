@@ -19,14 +19,6 @@ test('perfect round unlocks white buoy and adds one two-sided bonus tile',()=>{
   assert.equal(g.board.filter(t=>t.isBonus).length,1);
   assert.equal(g.phase,'round-complete');
 });
-test('new location cells cannot touch a bonus tile orthogonally',()=>{
-  let g=setup();g=finishRound(g,true);
-  const bonus=g.board.find(t=>t.isBonus);assert.ok(bonus);
-  const blocked=[{x:bonus.x+1,y:bonus.y},{x:bonus.x-1,y:bonus.y},{x:bonus.x,y:bonus.y+1},{x:bonus.x,y:bonus.y-1}];
-  const legal=legalTileCells(g.board);
-  assert.ok(blocked.every(p=>!legal.some(q=>q.x===p.x&&q.y===p.y)));
-});
-
 test('initial city uses four distinct random location tiles removed from the deck',()=>{
   const g=createGame([{id:'a'},{id:'b'}]);
   const starters=g.board.filter(t=>t.starter);
@@ -37,4 +29,10 @@ test('initial city uses four distinct random location tiles removed from the dec
   assert.equal(g.board.find(t=>t.name==='Városháza')?.x,0);
 });
 
-test('bonus tile blocks only its marked coloured side; other sides may touch it',()=>{\n  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'}];\n  const legal=legalTileCells(board);\n  assert.ok(!legal.some(p=>p.x===2&&p.y===0),'the marked east side must stay clear');\n  assert.ok(legal.some(p=>p.x===1&&p.y===1),'a non-blocked bonus edge may be touched if the tile is diagonal to a location');\n});\n
+
+test('location tile may touch non-coloured bonus edges but not the coloured edge',()=>{
+  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'}];
+  const legal=legalTileCells(board);
+  assert.ok(!legal.some(p=>p.x===2&&p.y===0),'the marked east side must stay clear');
+  assert.ok(legal.some(p=>p.x===1&&p.y===1),'a non-blocked bonus edge may be touched if the tile is diagonal to a location');
+});
