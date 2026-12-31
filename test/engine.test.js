@@ -37,4 +37,4 @@ test('initial city uses four distinct random location tiles removed from the dec
   assert.equal(g.board.find(t=>t.name==='Városháza')?.x,0);
 });
 
-test('bonus tile blocks only its marked coloured side; other sides may touch it',()=>{\n  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'}];\n  const legal=legalTileCells(board);\n  assert.ok(!legal.some(p=>p.x===2&&p.y===0),'the marked east side must stay clear');\n  assert.ok(legal.some(p=>p.x===0&&p.y===1),'a non-blocked bonus edge may be touched if the tile is diagonal to a location');\n});\n
+test('bonus tile blocks only its marked coloured side; other sides may touch it',()=>{\n  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'}];\n  const legal=legalTileCells(board);\n  assert.ok(!legal.some(p=>p.x===2&&p.y===0),'the marked east side must stay clear');\n  assert.ok(legal.some(p=>p.x===1&&p.y===1),'a non-blocked bonus edge may be touched if the tile is diagonal to a location');\n});\n
