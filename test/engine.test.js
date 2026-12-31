@@ -5,7 +5,7 @@ import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess
 import {PHYSICAL_TILES} from '../src/game/tile-catalog.js';
 function setup(){let g=createGame([{id:'a',name:'A'},{id:'b',name:'B'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);return drawRound(g);}
 function finishRound(g,allCorrect=true){if(!g.cones.length){for(const [i,p] of legalCells(g.board).slice(0,g.bonus?4:3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);g=drawRound(g);}const mayor=g.players[g.mayor].id,other=g.players.find(p=>p.id!==mayor).id;g=mayorChoose(g,mayor,g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id})));const pairs=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[allCorrect?i:(i+1)%g.drawn.length].id}));g=guess(g,other,pairs);g=reveal(g);if(g.phase==='bonus-placement'){const p=legalBonusCells(g.board)[0];g=placeBonusTile(g,mayor,p.x,p.y,0);}return g;}
-test('six-round flow and final score only after round six',()=>{let g=setup();for(let i=0;i<6;i++){g=finishRound(g,true);assert.equal(g.score,0);assert.equal(g.finalScoreCalculated,false);if(i<5)g=nextRound(g);}g=nextRound(g);assert.equal(g.phase,'finished');assert.equal(g.finalScoreCalculated,true);assert.equal(g.score,g.board.reduce((s,t)=>s+(t.trees||0),0));});
+test('six-round flow and final score only after round six',()=>{let g=setup();for(let i=0;i<6;i++){g=finishRound(g,true);assert.equal(g.score,0);assert.equal(g.finalScoreCalculated,false);if(i<5)g=nextRound(g);}g=nextRound(g);assert.equal(g.phase,'finished');assert.equal(g.finalScoreCalculated,true);assert.equal(g.score,null);assert.equal(g.exactScore,null);assert.equal(g.scoreDetails.complete,false);});
 test('rejects invalid cone placement',()=>{const g=createGame([{id:'a'},{id:'b'}]);assert.throws(()=>putCone(g,'b',0,9,9));});
 test('rejects guesses with unknown slots or tiles',()=>{let g=setup();g=mayorChoose(g,'a',g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id})));const valid=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id}));assert.throws(()=>guess(g,'b',[...valid.slice(0,2),{slot:2,tileId:'not-in-deck'}]));assert.throws(()=>guess(g,'b',[...valid.slice(0,2),{slot:9,tileId:g.drawn[2].id}]));});
 test('unmatched location tiles are placed by mayor on corner-only cells',()=>{let g=setup();g=finishRound(g,false);assert.equal(g.phase,'placement');assert.equal(g.pendingTiles.length,3);const p=legalTileCells(g.board)[0];assert.ok(p);g=placeUnmatchedTile(g,'a',g.pendingTiles[0].id,p.x,p.y);assert.equal(g.pendingTiles.length,2);assert.equal(g.phase,'placement');assert.throws(()=>placeUnmatchedTile(g,'a',g.pendingTiles[0].id,p.x,p.y));});
@@ -38,11 +38,11 @@ test('location tile may touch non-coloured bonus edges but not the coloured edge
   assert.ok(legal.some(p=>p.x===1&&p.y===1),'a non-blocked bonus edge may be touched if the tile is diagonal to a location');
 });
 
-test('bonus coloured edge blocks its entire row or column ray',()=>{
-  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'}];
+test('bonus coloured edge blocks only the directly adjacent location cell',()=>{
+  const board=[{x:0,y:0,name:'A'},{x:1,y:0,name:'Bonus',isBonus:true,blockedSide:'east'},{x:1,y:-1,name:'B'},{x:2,y:-1,name:'C'}];
   const legal=legalTileCells(board);
-  assert.ok(!legal.some(p=>p.y===0&&p.x>1),'all future cells east of the coloured edge in its row are blocked');
-  assert.ok(legal.some(p=>p.x===1&&p.y===1),'the non-coloured south edge remains usable');
+  assert.ok(!legal.some(p=>p.x===2&&p.y===0),'the directly adjacent east cell is blocked');
+  assert.ok(legal.some(p=>p.x===3&&p.y===0),'cells farther away are not blocked by a full row/column wall');
 });
 
 test('bonus tile cannot face its coloured edge toward an existing city tile',()=>{

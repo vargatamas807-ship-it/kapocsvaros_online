@@ -20,8 +20,8 @@
 
 ## Még nem tekinthető teljesen szabályhűnek
 - A 114 helyszínlapka-oldal és a 12 bónuszlapka-oldal felirata katalogizálva van. A helyszínlapkák 456 élének út-/fa-geometriája azonban nincs hitelesítve.
-- Emiatt a fa-pontszámot csak a hatodik forduló után számoljuk, de jelenleg közelítő szomszédsági becslésből; ez nem helyettesíti a nyomtatott faikonok pontos számlálását.
-- A 6 kétoldalas bónuszlapka felirata a felhasználó fotói alapján rögzítve (12 oldal), és a tökéletes forduló utáni bónuszlapka-elhelyezés bekerült a játékmenetbe. A bónuszlapka színes oldala forgatással állítható be. A színes oldal felől a teljes érintett sor/oszlop irányában tilos új helyszínlapkát lehelyezni; a bónuszlapka másik három oldala kapcsolódhat a városhoz. A 4 bója két, négy darabos szerepkészletként jelenik meg: a polgármester titkos hozzárendeléséhez, illetve a játékosok tippjéhez használt jelölők; ezek nem külön bónuszlapkák.
+- Emiatt a fa-pontszámot csak a hatodik forduló után számoljuk. Ha az érintkező lapkaélek út-/fa-geometriája nincs hitelesítve, a játék nem ír ki becsült pontszámot, hanem jelzi a hiányzó éladatok számát. A pontos pontozáshoz mind a 114 lapkaoldal 4-4 élének adatát fel kell venni.
+- A 6 kétoldalas bónuszlapka felirata a felhasználó fotói alapján rögzítve (12 oldal), és a tökéletes forduló utáni bónuszlapka-elhelyezés bekerült a játékmenetbe. A bónuszlapka színes oldala forgatással állítható be. A színes oldallal közvetlenül szomszédos mezőre nem kerülhet új helyszínlapka; a tiltás nem terjed ki a teljes sorra vagy oszlopra. A 4 bója két, négy darabos szerepkészletként jelenik meg: a polgármester titkos hozzárendeléséhez, illetve a játékosok tippjéhez használt jelölők; ezek nem külön bónuszlapkák.
 - A felület kattintható táblát használ, de a fizikai lapkák eredeti grafikai oldala és forgatása még nincs teljesen visszaadva.
 - Az online host még mindig egy játékos böngészője, nem szerver. Nincs Supabase RPC/RLS alapú szerveroldali jogosultság-ellenőrzés vagy közös adatbázisba történő tartós mentés. A host kiesésekor nincs automatikus hostátvétel.
 - Két külön telefonon, valós Supabase-projekttel végzett éles teszt még nem történt.
