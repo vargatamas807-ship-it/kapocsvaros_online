@@ -1,22 +1,23 @@
-# Online architecture foundation
+# Online architecture
 
-The earlier online-room modules have been collected in the active repository.
+## Current flow
 
-- `room-protocol.js`: validates room message envelopes.
-- `room-transport.js`: Supabase Realtime broadcast adapter.
-- `room-state-message.js`: versioned snapshot message encoding/decoding.
-- `room-state.js`: isolated revision-based state synchronizer.
-- `command-gate.js`: validates command envelopes, actor/room identity, role and revision.
-- Browser room actions now route through the starting player's host client; the host checks game-phase and role rules, publishes monotonically revisioned snapshots, and saves its own room snapshot locally so a returning host can restore and republish it.
+- The room creator's browser is the temporary authoritative host for the active game.
+- Other clients send player commands to the host; the game engine checks the active phase and role before applying each action.
+- The host saves revisioned snapshots through the Supabase `save_game_state` RPC and broadcasts the accepted snapshot.
+- Rejoining clients request the latest state. The host can restore its own cached snapshot and publish it again.
+- Both phones can request the start; the room creator is responsible for starting the shared game.
 
 ## Security boundary
 
-The host-client flow reduces conflicting writes and supports basic reconnect/state replay, but it is **not fully server-authoritative**: the host is a player's browser, and a modified host client can still submit a fabricated game state. Room creation, joining, and snapshot writes are restricted to authenticated RPCs; direct client table writes are revoked except for reading room state and deleting the caller's own membership. The snapshot RPC validates the basic state shape, phase/round, unique player IDs, host presence, and the host's room membership; players who leave mid-game do not block later snapshots before saving. Public RPCs are `SECURITY INVOKER` wrappers; privileged implementations live in the non-exposed `private` schema. Snapshot saves validate host identity, revision, game phase, and human room membership, and reject null or malformed inputs. The Supabase security advisor reports no current security warnings. Private Realtime channels are protected by membership-based policies. Room membership visibility uses a non-exposed `private.is_game_room_member` SECURITY DEFINER predicate, avoiding recursive RLS policy evaluation; direct table writes are restricted to the required leave operation. If Supabase Anonymous Sign-Ins are disabled, the app falls back to public Realtime rooms; this fallback is not private and does not persist the game to the database. For private, durable online rooms, enable Anonymous Sign-Ins and disable public Realtime channel access in the Supabase project settings. Host failover and server-side rule execution remain future work.
+Room creation, joining, and snapshot writes use authenticated RPCs. Direct client table writes are restricted except for deleting the caller's own membership. The snapshot RPC validates host identity, revision, game phase, round, state shape, unique player IDs, host presence, and room membership. Public RPCs are `SECURITY INVOKER` wrappers; privileged implementations live in the non-exposed `private` schema. Private Realtime channels are protected by membership-based policies. The Supabase security advisor previously reported no current warnings.
 
-## Tests
+The browser host is not a full server authority: a modified host client could still fabricate a game state. Automatic host failover and server-side re-execution of every game rule remain future work. If Anonymous Sign-Ins are disabled, the app may fall back to public Realtime rooms; that fallback is not private and does not provide durable database-backed state.
 
-Run `npm test` with Node.js 18 or newer. Tests use mock Realtime channels; they do not prove that a real Supabase project or two separate phones work end-to-end.
+## Game rules and scoring
 
-## Remaining game-specific work
+The physical catalog contains 57 two-sided location tiles and six two-sided bonus tiles. Each side of every normal location tile has four half-tree markers. Each bonus side has three tree-bearing edges and one coloured, tree-free edge. The scoring engine rotates edge metadata with the tile and counts only full-edge horizontal/vertical contacts; the bonus tile's coloured side contributes no tree. Road artwork is decorative and does not affect scoring. Final scoring occurs after round six only.
 
-The physical catalog for all 57 double-sided location tiles (114 sides / 456 edges) is not yet verified. Do not infer tile-edge/tree geometry from names or placeholder data. Full official scoring and placement validation must wait for that catalog. The current browser interface is still a prototype until it is connected to an authoritative server-side game engine.
+## Validation still required
+
+Automated tests cover game flow, tile rotation, scoring, AI choices, room message handling, and state revision handling. They do not prove a real Supabase deployment on two separate phones. A two-device end-to-end session and host-disconnect test remain necessary. The visual tile faces are represented with names and edge markers rather than exact scans of the original artwork.

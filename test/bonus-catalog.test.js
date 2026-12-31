@@ -10,4 +10,5 @@ test('six physical bonus tiles are catalogued with both photographed faces',()=>
     ['Marhafarm','Erdő'],['Repülőtér','Űrkikötő'],['Kikötő','Szabadstrand'],
     ['Szomszédos ország','Autópálya'],['Hegyvidék','Aktív vulkán'],['Szántóföld','Atomerőmű']
   ]);
+  assert.ok(BONUS_TILES.every(tile=>tile.edgeTreesByFace?.length===2&&tile.edgeTreesByFace.every(edge=>['north','east','south','west'].every(side=>edge[side]===true))));
 });
