@@ -12,6 +12,12 @@
 - Kontextus-alapú asszociációs AI: a környező helyszínek és a lapkanevek tematikus hasonlósága alapján választ; az AI-polgármester automatikusan végigviszi a felfedési és lapkaelhelyezési szakaszt.
 - Online szobák: a játékot indító böngésző hostként ellenőrzi a játékfázisokat és szerepköröket, a többi kliens parancsokat küld; verziózott állapotszinkron és alap újracsatlakozási állapot-visszaállítás.
 
+## Online mentés és jogosultság
+- A Supabase Auth névtelen munkamenetet használ a játékosazonosításhoz.
+- A szobák létrehozása és csatlakozás RPC-n keresztül történik; a host minden játéklépés után adatbázisba menti a verziózott állapotot.
+- A Realtime csatornák privátak, és a `realtime.messages` RLS-szabályai a szobatagokra korlátozzák az olvasást/írást.
+- Az utolsó szoba adatai helyben megmaradnak, így ugyanazon böngészőből folytatható.
+
 ## Még nem tekinthető teljesen szabályhűnek
 - A 114 helyszínlapka-oldal és a 12 bónuszlapka-oldal felirata katalogizálva van. A helyszínlapkák 456 élének út-/fa-geometriája azonban nincs hitelesítve.
 - Emiatt a fa-pontszámot csak a hatodik forduló után számoljuk, de jelenleg közelítő szomszédsági becslésből; ez nem helyettesíti a nyomtatott faikonok pontos számlálását.
