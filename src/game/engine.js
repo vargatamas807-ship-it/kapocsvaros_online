@@ -30,7 +30,7 @@ const SEMANTIC_GROUPS=[
 ['nature',['kert','to','park','obszervatorium','fuveszkert','allat','szantofold','akvarium']],
 ['industry',['gyar','muhely','banya','hulladek','szappan','nyomda','szerkesztoseg','televizio','5g']]
 ];
-const normalize=s=>String(s||'').toLocaleLowerCase('hu').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+const normalize=s=>String(s||'').toLocaleLowerCase('hu').normalize('NFD').replace(/\\p{M}/gu,'');
 const tokens=s=>normalize(s).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['egy','egyik','kozpont','kozponti','szoba'].includes(w));
 function semanticAffinity(a,b){const na=normalize(a),nb=normalize(b);let score=0;for(const [,words] of SEMANTIC_GROUPS){const aa=words.some(w=>na.includes(normalize(w))),bb=words.some(w=>nb.includes(normalize(w)));if(aa&&bb)score+=5;}const ta=new Set(tokens(a));for(const w of tokens(b))if(ta.has(w))score+=3;return score;}
 function affinity(g,cone,tileName){const neighbors=g.board.filter(t=>adjacent(t,cone));return neighbors.reduce((sum,t)=>sum+semanticAffinity(tileName,t.name),0);}
