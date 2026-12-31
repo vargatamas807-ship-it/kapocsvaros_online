@@ -77,7 +77,7 @@ test('mayor stores tile rotation and reveal preserves it',()=>{
   assert.deepEqual(g.pairs.map(p=>p.rotation),[0,1,2]);
   g=guess(g,other,pairs.map(p=>({slot:p.slot,tileId:p.tileId})));
   g=reveal(g);
-  assert.deepEqual(g.board.filter(t=>t.id.startsWith('tile-')).slice(-3).map(t=>t.rotation),[0,1,2]);
+  assert.deepEqual(g.board.filter(t=>typeof t.id==='string'&&t.id.startsWith('tile-')).slice(-3).map(t=>t.rotation),[0,1,2]);
 });
 test('unmatched tile placement validates and stores rotation',()=>{
   let g=setup();g=finishRound(g,false);const p=legalTileCells(g.board)[0],id=g.pendingTiles[0].id;
