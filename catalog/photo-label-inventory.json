@@ -16,226 +16,226 @@
         {
           "observationId": "photo_1_01",
           "label": "Nightclub",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-01",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_02",
           "label": "Gördeszkapark",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-02",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_03",
           "label": "Könyvesbolt",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-03",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_04",
           "label": "Fűvészkert",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-04",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_05",
           "label": "Grund",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-05",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_06",
           "label": "Stadion",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-06",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_07",
           "label": "Állatmenhely",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-07",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_08",
           "label": "Sörözde",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-08",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_09",
           "label": "Rendőrség",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-09",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_10",
           "label": "Templom",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-10",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_11",
           "label": "Családsegítő központ",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-11",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_12",
           "label": "Kaszinó",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-12",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_13",
           "label": "Piac",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-13",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_14",
           "label": "Főtér",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-14",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_15",
           "label": "Mosoda",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-15",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_16",
           "label": "Anonim alkoholisták",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-16",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_17",
           "label": "Játszótér",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-17",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_18",
           "label": "Bíróság",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-18",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_19",
           "label": "Nyilvános WC",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-19",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_20",
           "label": "Egy híres ember szobra",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-20",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_21",
           "label": "Televízióállomás",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-21",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_22",
           "label": "Közösségi ház",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-22",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_23",
           "label": "Kutatóközpont",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-23",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_24",
           "label": "Főiskola",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-24",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_25",
           "label": "Buddhista templom",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-25",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_26",
           "label": "Börtön",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-26",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_27",
           "label": "Edzőterem",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-27",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_1_28",
           "label": "Filmsúdió",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-28",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         }
       ]
     },
@@ -246,226 +246,226 @@
         {
           "observationId": "photo_2_01",
           "label": "Stand-up bár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-01",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_02",
           "label": "Uszoda",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-02",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_03",
           "label": "Park",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-03",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_04",
           "label": "Vegyesbolt",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-04",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_05",
           "label": "Ásatás",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-05",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_06",
           "label": "Mentálhigiénés klinika",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-06",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_07",
           "label": "Zsinagóga",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-07",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_08",
           "label": "Kemping",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-08",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_09",
           "label": "Turistaközpont",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-09",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_10",
           "label": "Hot dog árus",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-10",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_11",
           "label": "Szépségszalon",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-11",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_12",
           "label": "Irodaház",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-12",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_13",
           "label": "Földönkívüli nagykövetség",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-13",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_14",
           "label": "Benzinkút",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-14",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_15",
           "label": "Robotgyár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-15",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_16",
           "label": "Posta",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-16",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_17",
           "label": "Kiállítóközpont",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-17",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_18",
           "label": "5G torony",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-18",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_19",
           "label": "Óvóhely",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-19",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_20",
           "label": "Utazási iroda",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-20",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_21",
           "label": "Szénbánya",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-21",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_22",
           "label": "Művészeti galéria",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-22",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_23",
           "label": "Vasedény",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-23",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_24",
           "label": "Boxklub",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-24",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_25",
           "label": "Akvárium",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-25",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_26",
           "label": "Buszpályaudvar",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-26",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_27",
           "label": "Bank",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-27",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_2_28",
           "label": "Szuperhős főhadiszállás",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G28-28",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         }
       ]
     },
@@ -476,234 +476,234 @@
         {
           "observationId": "photo_3_01",
           "label": "Sellők tava",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-01",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_02",
           "label": "Felhőkarcoló",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-02",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_03",
           "label": "Modellügynökség",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-03",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_04",
           "label": "Pártszékház",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-04",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_05",
           "label": "Szappanműhely",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-05",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_06",
           "label": "Katakombák",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-06",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_07",
           "label": "Munkaügyi központ",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-07",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_08",
           "label": "Obszervatórium",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-08",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_09",
           "label": "Könyvtár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-09",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_10",
           "label": "Hadtörténeti múzeum",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-10",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_11",
           "label": "Graffitifal",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-11",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_12",
           "label": "Opera",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-12",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_13",
           "label": "Kabaré",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-13",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_14",
           "label": "Hulladékudvar",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-14",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_15",
           "label": "Kísértetkastély",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-15",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_16",
           "label": "Pékség",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-16",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_17",
           "label": "Társasjáték-kávézó",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-17",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_18",
           "label": "Outlet áruház",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-18",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_19",
           "label": "Üzleti iskola",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-19",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_20",
           "label": "Karaoke bár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-20",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_21",
           "label": "Kínai étterem",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-21",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_22",
           "label": "Fazekasműhely",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-22",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_23",
           "label": "Vár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-23",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_24",
           "label": "Közösségi kert",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-24",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_25",
           "label": "Borbély",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-25",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_26",
           "label": "Gyógyszertár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-26",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_27",
           "label": "Szerkesztőség",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-27",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_28",
           "label": "Lakópark",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-28",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_3_29",
           "label": "Dohányzó szoba",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-29",
+          "face": 0,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         }
       ]
     },
@@ -714,234 +714,234 @@
         {
           "observationId": "photo_4_01",
           "label": "Kocsma",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-01",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_02",
           "label": "Ifjúsági szálló",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-02",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_03",
           "label": "Vasútállomás",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-03",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_04",
           "label": "Kórház",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-04",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_05",
           "label": "Terror-elhárítás",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-05",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_06",
           "label": "Tűzoltóság",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-06",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_07",
           "label": "Biobolt",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-07",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_08",
           "label": "Fagylaltárus",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-08",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_09",
           "label": "Légyott motel",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-09",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_10",
           "label": "Garázs-vásár",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-10",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_11",
           "label": "Francia étterem",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-11",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_12",
           "label": "Középkori étterem",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-12",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_13",
           "label": "Temető",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-13",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_14",
           "label": "Óvoda",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-14",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_15",
           "label": "Nyomda",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-15",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_16",
           "label": "Drog-ambulancia",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-16",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_17",
           "label": "Légszennyező berendezések",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-17",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_18",
           "label": "Luxushotel",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-18",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_19",
           "label": "Cirkusz",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-19",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_20",
           "label": "Ékszerbolt",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-20",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_21",
           "label": "Mozi",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-21",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_22",
           "label": "Mecset",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-22",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_23",
           "label": "Adóhivatal",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-23",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_24",
           "label": "Minigolf",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-24",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_25",
           "label": "Jógastúdió",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-25",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_26",
           "label": "Turkáló",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-26",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_27",
           "label": "Idősek otthona",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-27",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_28",
           "label": "Halárus",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-28",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         },
         {
           "observationId": "photo_4_29",
           "label": "Iskola",
-          "physicalTileId": null,
-          "face": null,
+          "physicalTileId": "G29-29",
+          "face": 1,
           "edges": null,
-          "verification": "transcribed_from_photo_unpaired"
+          "verification": "paired_by_user_confirmed_photo_position"
         }
       ]
     }
