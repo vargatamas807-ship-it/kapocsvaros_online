@@ -7,10 +7,11 @@ The earlier online-room modules have been collected in the active repository.
 - `room-state-message.js`: versioned snapshot message encoding/decoding.
 - `room-state.js`: isolated revision-based state synchronizer.
 - `command-gate.js`: validates command envelopes, actor/room identity, role and revision.
+- Browser room actions now route through the starting player's host client; the host checks game-phase and role rules, publishes monotonically revisioned snapshots, and saves its own room snapshot locally so a returning host can restore and republish it.
 
 ## Security boundary
 
-These are client-side integration foundations. They do **not** provide server-side authorization, durable storage, transactional game commands, or protection against a modified client. A room code and a Realtime channel are not security credentials. Before public multiplayer use, commands must be checked and committed by Supabase RPC/database functions under correctly configured RLS policies.
+The host-client flow reduces conflicting writes and supports basic reconnect/state replay, but it is **not server-authoritative**: the host is a player's browser, local snapshot storage is not shared durable storage, and a modified client can impersonate another player. It does **not** provide server-side authorization, durable database persistence, transactional game commands, or protection against a modified client. A room code and a Realtime channel are not security credentials. Before public multiplayer use, commands must be checked and committed by Supabase RPC/database functions under correctly configured RLS policies.
 
 ## Tests
 
