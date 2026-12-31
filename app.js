@@ -1,7 +1,9 @@
 import {createGame,drawRound,putCone,mayorChoose,guess,reveal,nextRound,legalCells,legalTileCells,aiCones,aiMayor,aiGuess,aiPlacement,placeUnmatchedTile,legalBonusCells,placeBonusTile} from './src/game/engine.js';
 const $=id=>document.getElementById(id),show=id=>$(id).classList.remove('hidden'),hide=id=>$(id).classList.add('hidden');
 let game=null,client=null,channel=null,online=false,room='',playerId=(()=>{let id=localStorage.getItem('kv_player_id');if(!id){id=crypto.randomUUID();localStorage.setItem('kv_player_id',id);}return id;})(),playerName='Játékos',aiOwner=null,aiTimer=null,selectedPlacementTile='',roomRevision=0;
-const cfg=()=>({url:localStorage.getItem('kv_url')||'',key:localStorage.getItem('kv_key')||''});
+const DEFAULT_SUPABASE_URL='https://urynfpatsmwhljuoqsyc.supabase.co';
+const DEFAULT_SUPABASE_KEY='sb_publishable_-81nXWmT0xst5jxHXx_0AQ_yugo9kA2';
+const cfg=()=>({url:localStorage.getItem('kv_url')||DEFAULT_SUPABASE_URL,key:localStorage.getItem('kv_key')||DEFAULT_SUPABASE_KEY});
 function setGame(g){game=g;render();runAI();}
 async function connect(){const c=cfg();if(!c.url||!c.key){$('status').textContent='Add meg a Supabase URL-t és publikus kulcsot.';return false;}try{const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');client=m.createClient(c.url,c.key);return true;}catch(e){$('status').textContent=e.message;return false;}}
 function broadcast(event,payload){if(channel)channel.send({type:'broadcast',event,payload});}
@@ -38,4 +40,4 @@ $('joinRoom').onclick=async()=>{playerName=$('playerName').value.trim()||'Játé
 $('startGame').onclick=()=>{const members=Object.values(channel.presenceState()).flat();const hostId=members.map(p=>p.id).sort()[0];if(playerId!==hostId){broadcast('start-request',{from:playerId});$('roomStatus').textContent='Indítási kérés elküldve; a szoba kijelölt böngészője elindítja a játékot.';return;}if(!game)launchRoomGame();};
 $('copyInvite').onclick=async()=>{const s='Kapocsváros online – szobakód: '+room;try{await navigator.clipboard.writeText(s);$('roomStatus').textContent='Meghívó másolva.';}catch{$('roomStatus').textContent=s;}};
 $('leaveGame').onclick=()=>{game=null;if(channel)channel.unsubscribe();channel=null;online=false;show('setup');hide('game');};
-if(cfg().url)$('sbUrl').value=cfg().url;if(cfg().key)$('sbKey').value=cfg().key;
+$('sbUrl').value=cfg().url;$('sbKey').value=cfg().key;$('status').textContent='A Kapocsváros online Supabase-kapcsolata automatikusan be van állítva.';
