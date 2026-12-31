@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "source": "User-provided photographs; same-colour tiles are the two faces of one physical bonus tile.",
+  "physicalTileCount": 6,
+  "faceCount": 12,
+  "tiles": [
+    {
+      "id": "BONUS-GREEN",
+      "color": "zöld",
+      "faces": [
+        "Marhafarm",
+        "Erdő"
+      ]
+    },
+    {
+      "id": "BONUS-PURPLE",
+      "color": "lila",
+      "faces": [
+        "Repülőtér",
+        "Űrkikötő"
+      ]
+    },
+    {
+      "id": "BONUS-BLUE",
+      "color": "kék",
+      "faces": [
+        "Kikötő",
+        "Szabadstrand"
+      ]
+    },
+    {
+      "id": "BONUS-ORANGE",
+      "color": "narancs",
+      "faces": [
+        "Szomszédos ország",
+        "Autópálya"
+      ]
+    },
+    {
+      "id": "BONUS-BROWN",
+      "color": "barna",
+      "faces": [
+        "Hegyvidék",
+        "Aktív vulkán"
+      ]
+    },
+    {
+      "id": "BONUS-YELLOW",
+      "color": "sárga",
+      "faces": [
+        "Szántóföld",
+        "Atomerőmű"
+      ]
+    }
+  ]
+}
