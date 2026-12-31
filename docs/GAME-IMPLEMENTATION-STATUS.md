@@ -1,12 +1,11 @@
-# Implementációs állapot
-
-- 2–6 játékos, hat forduló, városháza és négy kezdő helyszín.
-- Polgármester és alpolgármester váltakozása.
-- Három bója, titkos helyszín-hozzárendelés, közös tipp és felfedés.
-- Tökéletes egyezés után a következő köröktől négy bója és négy lapka.
-- 0–4 gépi játékos, mobil felület és Supabase Realtime broadcast.
-
-## Ismert hiányok
-A fotók alapján a két fizikai lapkacsoport (28 és 29 lapka) megvan, de a két oldal pontos pozíció szerinti összepárosítása és a 456 útfás él nem lett hitelesítve. A játék jelenlegi 57-es paklija a fotókról korábban átírt feliratok egyik oldalát használja. A pontozás közelítő, nem a nyomtatott faikonokból számol. A 8 építési terület-lapka és 6 bónuszlapka pontos hatásrendszere hiányzik.
-
-Az online szoba broadcast-alapú; nincs szerveroldali hitelesített lépésellenőrzés, tartós adatbázis-mentés, tranzakciós ütközéskezelés vagy teljes reconnect-helyreállítás. Két telefonos éles Supabase teszt még nem történt.
+# Kapocsváros Online – implementációs állapot
+## Most javítva
+- A pontszám kizárólag a 6. forduló lezárásakor kerül kiszámításra.
+- A helyesen felismert lapkák a hozzájuk tartozó bója mezőjére kerülnek.
+- A fel nem ismert lapkákat a polgármester helyezi el a táblán; az elhelyezés csak átlós sarokérintkezést enged.
+- A bóják láthatók a táblán, a bójahelyek és a polgármesteri lapkahelyek közvetlenül kattinthatók.
+- A gépi polgármester is képes a fel nem ismert lapkákat szabályos helyre letenni.
+## Pontozási korlát
+A hivatalos szabály szerint a 6. forduló után a városban létrejött fákat kell összeszámolni; egy fa egy pont. A pontos faikon-számításhoz a helyszínlapkák mindkét oldalának 4 élén lévő fa- és útrajzolatot kell hitelesen digitalizálni. A jelenlegi kód korábbi közelítő szomszédsági adatokat használ, ezért a felületen ezt becsült pontszámként jelöli. A kétoldalas 57 lapka, 8 építési terület-lapka és 6 bónuszlapka teljes katalógusa még nem hitelesített; korábbi fotókhoz most nem áll rendelkezésre ellenőrizhető fájl.
+## Online mód
+A szobák továbbra is Supabase Realtime broadcast-alapúak. Szerveroldali lépésellenőrzés, tartós mentés, ütközéskezelés és reconnect még nincs teljesen megvalósítva.
