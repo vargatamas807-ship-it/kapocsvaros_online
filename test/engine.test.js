@@ -68,3 +68,20 @@ test('exact tree scorer respects a bonus tile blocked side',()=>{
   assert.equal(result.score,0);
   assert.equal(result.complete,true);
 });
+
+test('mayor stores tile rotation and reveal preserves it',()=>{
+  let g=setup();
+  const mayor=g.players[g.mayor].id,other=g.players.find(p=>p.id!==mayor).id;
+  const pairs=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id,faceIndex:0,rotation:i}));
+  g=mayorChoose(g,mayor,pairs);
+  assert.deepEqual(g.pairs.map(p=>p.rotation),[0,1,2]);
+  g=guess(g,other,pairs.map(p=>({slot:p.slot,tileId:p.tileId})));
+  g=reveal(g);
+  assert.deepEqual(g.board.filter(t=>t.id.startsWith('tile-')).slice(-3).map(t=>t.rotation),[0,1,2]);
+});
+test('unmatched tile placement validates and stores rotation',()=>{
+  let g=setup();g=finishRound(g,false);const p=legalTileCells(g.board)[0],id=g.pendingTiles[0].id;
+  assert.throws(()=>placeUnmatchedTile(g,'a',id,p.x,p.y,4));
+  g=placeUnmatchedTile(g,'a',id,p.x,p.y,3);
+  assert.equal(g.board.at(-1).rotation,3);
+});

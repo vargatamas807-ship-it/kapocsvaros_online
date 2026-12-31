@@ -7,7 +7,7 @@
 - A helyszínlapkák húzása csak a bóják elhelyezése után történik, így a rejtett választás nem kerül idő előtt a többiek elé.
 - 57 fizikai helyszínlapka, mindkét oldaluk felirataival (114 oldal); a polgármester választhatja ki, melyik oldalt használja.
 - Titkos polgármesteri párosítás, közös játékostipp és felfedés.
-- Helyes találat esetén a lapka a bója helyére kerül. Hibás találat esetén a fel nem ismert lapkát a polgármester választott helyre teheti; csak átlós sarokérintkezés engedélyezett. A mező közvetlenül kattintható.
+- Helyes találat esetén a lapka a bója helyére kerül. Hibás találat esetén a fel nem ismert lapkát a polgármester választott helyre teheti; csak átlós sarokérintkezés engedélyezett. A mező közvetlenül kattintható, és a lapka 90 fokos lépésekben forgatható. A polgármester titkos párosításánál is kiválasztható a lapka tájolása.
 - A pontszám kizárólag a hatodik forduló lezárásakor jelenik meg.
 - Kontextus-alapú asszociációs AI: a környező helyszínek és a lapkanevek tematikus hasonlósága alapján választ; az AI-polgármester automatikusan végigviszi a felfedési és lapkaelhelyezési szakaszt.
 - Online szobák: a játékot indító böngésző hostként ellenőrzi a játékfázisokat és szerepköröket, a többi kliens parancsokat küld; verziózott állapotszinkron és alap újracsatlakozási állapot-visszaállítás.
