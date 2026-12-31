@@ -42,12 +42,25 @@ for each row execute function public.touch_game_room_updated_at();
 alter table public.game_rooms enable row level security;
 alter table public.game_room_players enable row level security;
 
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated, service_role;
+
+create or replace function private.is_game_room_member(p_room_id uuid)
+returns boolean language sql stable security definer set search_path = ''
+as $
+  select exists (
+    select 1 from public.game_room_players p
+    where p.room_id = p_room_id and p.user_id = (select auth.uid())
+  );
+$;
+revoke all on function private.is_game_room_member(uuid) from public, anon;
+grant execute on function private.is_game_room_member(uuid) to authenticated, service_role;
+
+
+
 create policy "room members can read room" on public.game_rooms
-for select to authenticated
-using (
-  host_user_id = (select auth.uid())
-  or exists (select 1 from public.game_room_players p where p.room_id = game_rooms.id and p.user_id = (select auth.uid()))
-);
+for select to authenticated using (private.is_game_room_member(id));
 create policy "authenticated can create room as host" on public.game_rooms
 for insert to authenticated with check (host_user_id = (select auth.uid()));
 create policy "host can update room" on public.game_rooms
@@ -56,12 +69,7 @@ create policy "host can close room" on public.game_rooms
 for delete to authenticated using (host_user_id = (select auth.uid()));
 
 create policy "room members can read players" on public.game_room_players
-for select to authenticated
-using (
-  user_id = (select auth.uid())
-  or exists (select 1 from public.game_rooms r where r.id = game_room_players.room_id and r.host_user_id = (select auth.uid()))
-  or exists (select 1 from public.game_room_players p where p.room_id = game_room_players.room_id and p.user_id = (select auth.uid()))
-);
+for select to authenticated using (user_id = (select auth.uid()) or private.is_game_room_member(room_id));
 create policy "users can join as themselves" on public.game_room_players
 for insert to authenticated with check (user_id = (select auth.uid()));
 create policy "users can leave own membership" on public.game_room_players
