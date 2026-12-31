@@ -85,11 +85,9 @@ async function enterRoom(code) {
   show('room');
 
   $('roomStatus').textContent = 'Kapcsolódás...';
-  $('startGame').disabled = !isHost;
+  $('startGame').disabled = false;
 
-  if (!isHost) {
-    $('roomStatus').textContent = 'Várakozás a házigazdára...';
-  }
+  $('roomStatus').textContent = 'A szobában lévők bármelyike elindíthatja a játékot.';
 
   channel = supabase.channel('room:' + roomCode, {
     config: {
@@ -115,11 +113,7 @@ async function enterRoom(code) {
 
       renderPlayers();
 
-      if (isHost) {
-        $('roomStatus').textContent = 'Te vagy a házigazda. Elindíthatod a játékot!';
-      } else {
-        $('roomStatus').textContent = 'Sikeresen csatlakoztál! Várakozás a házigazdára...';
-      }
+      $('roomStatus').textContent = 'Csatlakoztál! A szobában lévők bármelyike elindíthatja a játékot.';
     }
 
     if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') {
@@ -166,14 +160,15 @@ $('copyInvite').addEventListener('click', async () => {
 });
 
 $('startGame').addEventListener('click', async () => {
-  if (!isHost || !channel) return;
+  if (!channel) return;
 
   const result = await channel.send({
     type: 'broadcast',
     event: 'game-start',
     payload: {
       started: true,
-      roomCode
+      roomCode,
+      startedBy: playerId
     }
   });
 

@@ -1,23 +1,26 @@
 # Kapocsváros – fotóalapú lapkafelirat-leltár
 
-## Állapot
+## Megerősített fotócsoportosítás
 
-A felhasználó által feltöltött négy fényképről **114 feliratmegfigyelést** írtunk át. A leltár fotónként csoportosít, és nem állítja, hogy a fotócsoportok már megfeleltethetők az 57 fizikai lapkának.
+A felhasználó pontosította, hogy a négy fénykép két külön készletet mutat megfordítva:
 
-- Elvárt fizikai lapkák: 57
-- Elvárt lapkafelületek: 114
+- **1. és 2. fotó:** ugyanannak a 28 fizikai lapkának a két oldala.
+- **3. és 4. fotó:** ugyanannak a 29 fizikai lapkának a két oldala.
+- **Összesen:** 57 kétoldalas helyszínlapka, 114 felület.
+
+A korábbi 56–58-as eltérés tehát téves csoportosításból eredt, nem hiányzó vagy többlet lapkából.
+
+## Jelenlegi állapot
+
 - Átírt feliratmegfigyelések: 114
-- Fizikai A/B oldalpárosítás: még nincs hitelesítve
-- Északi/keleti/déli/nyugati élgeometria: még nincs digitalizálva
+- Fotópárok csoportosítása: felhasználó által megerősítve
+- Az egyes feliratok pontos pozíció szerinti A/B párosítása: még ellenőrizendő
+- A 114 felület 456 élének geometriája: még nincs hitelesítve
 
-## Miért nem kész még a játékmotor-katalógus?
+A négy fotó most már helyesen két csoportba tartozik a gépi leltárban. A fotókon belüli pozíciókat nem szabad pusztán az átírás sorrendje alapján azonosnak tekinteni, amíg a képpárok vizuális összevetése nem történt meg. Az élek út-/fasormintázatát sem szabad becsléssel kitölteni.
 
-A fotókon a feliratok többnyire olvashatók, de a lapkák fotónkénti elrendezése nem bizonyítja, hogy melyik két felirat van ugyanazon fizikai lapka két oldalán. A négy él út-/fasormintázatát sem lehet minden lapkánál megbízhatóan kiolvasni a perspektíva, tükröződés, átfedés és a képszélek miatt.
+## Következő lépés
 
-**Tilos** az ismeretlen párosítást vagy élmintát becsléssel kitölteni. A JSON ezért minden megfigyelésnél `physicalTileId`, `face` és `edges` mezőt null értéken hagy.
+A fotópárok képi összevetésével 28, illetve 29 konkrét fizikai lapka két oldalát kell egymáshoz rendelni, majd mindkét oldalon külön rögzíteni az északi, keleti, déli és nyugati élmintázatot. Csak az ellenőrzött rekordok kerülhetnek a futtatható játékmotor-katalógusba.
 
-## Következő hitelesítési lépés
-
-A fotómegfigyeléseket a fizikai készlet 57 lapkájához kell párosítani, majd minden lapka mindkét oldalán külön rögzíteni a négy él mintázatát. Csak az ellenőrzött rekordok kerülhetnek a futtatható játékmotor-katalógusba.
-
-A géppel feldolgozható nyers leltár: [catalog/photo-label-inventory.json](../catalog/photo-label-inventory.json).
+Nyers leltár: [catalog/photo-label-inventory.json](../catalog/photo-label-inventory.json).

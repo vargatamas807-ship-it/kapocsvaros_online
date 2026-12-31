@@ -7,7 +7,6 @@ export function validateCommandEnvelope(e, c) {
   if (e.roomId !== c.roomId) return { ok: false, code: 'ROOM_MISMATCH' };
   if (typeof c.actorId !== 'string' || e.actorId !== c.actorId) return { ok: false, code: 'ACTOR_MISMATCH' };
   if (!ROLES.has(c.role)) return { ok: false, code: 'INVALID_ROLE' };
-  if (c.role === 'player' && e.type === 'start_game') return { ok: false, code: 'HOST_ONLY_COMMAND' };
   if (!Number.isSafeInteger(e.expectedRevision) || e.expectedRevision < 0) return { ok: false, code: 'INVALID_REVISION' };
   if (!Number.isSafeInteger(c.currentRevision) || c.currentRevision < 0) return { ok: false, code: 'INVALID_CONTEXT_REVISION' };
   if (e.expectedRevision !== c.currentRevision) return { ok: false, code: 'STALE_REVISION', expected: c.currentRevision, received: e.expectedRevision };
