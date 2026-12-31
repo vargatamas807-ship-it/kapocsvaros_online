@@ -8,7 +8,7 @@ function broadcast(event,payload){if(channel)channel.send({type:'broadcast',even
 function sync(){if(online&&game)broadcast('state',{game,from:playerId,aiOwner});}
 function act(fn){try{setGame(fn(structuredClone(game)));sync();}catch(e){$('message').textContent=e.message;}}
 function players(humans,n){const a=(humans&&humans.length?humans:[{id:playerId,name:playerName}]).map(p=>({id:p.id,name:p.name||'Játékos',kind:'human'}));for(let i=0;i<n&&a.length<6;i++)a.push({id:'ai-'+(i+1),name:'Gép '+(i+1),kind:'ai'});if(a.length===1)a.push({id:'ai-extra',name:'Gép',kind:'ai'});return a.slice(0,6);}
-function start(ps){aiOwner=playerId;setGame(drawRound(createGame(ps)));sync();}
+function start(ps){aiOwner=playerId;setGame(createGame(ps));sync();}
 function addButton(root,label,fn,cls=''){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;root.append(b);return b;}
 function currentPlayer(){return game.players.find(p=>p.id===playerId);}
 function canPlaceCone(){return game.phase==='cones'&&currentPlayer()?.id===game.players[game.deputy].id;}
