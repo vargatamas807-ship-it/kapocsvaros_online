@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {scoreTreeEdges} from '../src/game/tree-scoring.js';
 import {createGame,drawRound,legalCells,legalTileCells,putCone,mayorChoose,guess,reveal,nextRound,placeUnmatchedTile,aiMayor,aiGuess,legalBonusCells,placeBonusTile} from '../src/game/engine.js';
-import {PHYSICAL_TILES} from '../src/game/tile-catalog.js';
+import {PHYSICAL_TILES,CITY_HALL_EDGE_TREES} from '../src/game/tile-catalog.js';
+import {BONUS_TILES} from '../src/game/bonus-catalog.js';
 function setup(){let g=createGame([{id:'a',name:'A'},{id:'b',name:'B'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);return drawRound(g);}
 function finishRound(g,allCorrect=true){if(!g.cones.length){for(const [i,p] of legalCells(g.board).slice(0,g.bonus?4:3).entries())g=putCone(g,g.players[g.deputy].id,i,p.x,p.y);g=drawRound(g);}const mayor=g.players[g.mayor].id,other=g.players.find(p=>p.id!==mayor).id;g=mayorChoose(g,mayor,g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id})));const pairs=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[allCorrect?i:(i+1)%g.drawn.length].id}));g=guess(g,other,pairs);g=reveal(g);if(g.phase==='bonus-placement'){const p=legalBonusCells(g.board)[0];g=placeBonusTile(g,mayor,p.x,p.y,0);}return g;}
 test('six-round flow and final score only after round six',()=>{let g=setup();for(let i=0;i<6;i++){g=finishRound(g,true);assert.equal(g.score,0);assert.equal(g.finalScoreCalculated,false);if(i<5)g=nextRound(g);}assert.equal(g.bonusTiles.length,6);assert.equal(g.bonusDeck.length,0);g=nextRound(g);assert.equal(g.phase,'finished');assert.equal(g.finalScoreCalculated,true);assert.equal(g.score,null);assert.equal(g.exactScore,null);assert.equal(g.scoreDetails.complete,false);});
@@ -12,7 +13,10 @@ test('unmatched location tiles are placed by mayor on corner-only cells',()=>{le
 
 test('AI makes complete, unique physical-tile and face assignments',()=>{let g=createGame([{id:'a'},{id:'b'}]);for(const [i,p] of legalCells(g.board).slice(0,3).entries())g=putCone(g,'b',i,p.x,p.y);g=drawRound(g);const plan=aiMayor(g);assert.equal(plan.length,3);assert.equal(new Set(plan.map(p=>p.tileId)).size,3);assert.ok(plan.every(p=>p.faceIndex===0||p.faceIndex===1));g=mayorChoose(g,'a',plan);const answer=aiGuess(g);assert.equal(answer.length,3);assert.equal(new Set(answer.map(p=>p.tileId)).size,3);});
 test('playable physical catalog contains 57 two-sided tiles',()=>{assert.equal(PHYSICAL_TILES.length,57);assert.equal(new Set(PHYSICAL_TILES.map(t=>t.id)).size,57);assert.equal(PHYSICAL_TILES.reduce((n,t)=>n+t.faces.length,0),114);assert.ok(PHYSICAL_TILES.every(t=>t.faces.length===2&&t.faces.every(x=>typeof x==='string'&&x.length>0)));
-  assert.ok(PHYSICAL_TILES.every(t=>Array.isArray(t.edgeTreesByFace)&&t.edgeTreesByFace.length===2&&t.edgeTreesByFace.every(edge=>edge===null||(typeof edge==='object'&&['north','east','south','west'].every(side=>typeof edge[side]==='boolean')))));});
+  assert.ok(PHYSICAL_TILES.every(t=>Array.isArray(t.edgeTreesByFace)&&t.edgeTreesByFace.length===2&&t.edgeTreesByFace.every(edge=>typeof edge==='object'&&['north','east','south','west'].every(side=>edge[side]===true))));
+  assert.ok(['north','east','south','west'].every(side=>CITY_HALL_EDGE_TREES[side]===true));
+  assert.equal(BONUS_TILES.length,6);
+  assert.ok(BONUS_TILES.every(t=>t.edgeTreesByFace.length===2&&t.edgeTreesByFace.every(edge=>['north','east','south','west'].every(side=>edge[side]===true))));});
 
 test('perfect round unlocks white buoy and adds one two-sided bonus tile',()=>{
   let g=setup();g=finishRound(g,true);
