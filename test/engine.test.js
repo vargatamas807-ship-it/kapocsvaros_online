@@ -103,3 +103,39 @@ test('edge scorer rotates each tile edge before matching',()=>{
   assert.equal(result.score,1);
   assert.equal(result.complete,true);
 });
+
+test('randomized six-round games never stall across perfect and failed matches',()=>{
+  for(let gameNo=0;gameNo<24;gameNo++){
+    let g=createGame([{id:'human-a',name:'A'},{id:'human-b',name:'B'}]);
+    for(let round=0;round<6;round++){
+      const count=g.bonus?4:3,mayor=g.players[g.mayor].id,other=g.players.find(p=>p.id!==mayor).id;
+      for(let slot=0;slot<count;slot++){
+        const p=legalCells(g.board).find(cell=>!g.cones.some(c=>c.x===cell.x&&c.y===cell.y));
+        assert.ok(p,'a legal cone cell should always exist');
+        g=putCone(g,g.players[g.deputy].id,slot,p.x,p.y);
+      }
+      g=drawRound(g);
+      const pairs=g.cones.map((c,i)=>({slot:c.slot,tileId:g.drawn[i].id,faceIndex:(i+round)%2,rotation:(i+round)%4}));
+      g=mayorChoose(g,mayor,pairs);
+      const mode=(gameNo+round)%3;
+      const guesses=pairs.map((p,i)=>({slot:p.slot,tileId:g.drawn[mode===0?i:mode===1?(i===0?1:i===1?0:i):(i+1)%count].id}));
+      g=guess(g,other,guesses);
+      g=reveal(g);
+      if(g.phase==='bonus-placement'){
+        const p=legalBonusCells(g.board,0)[0];
+        assert.ok(p,'a legal bonus tile cell should exist');
+        g=placeBonusTile(g,mayor,p.x,p.y,0,0);
+      }
+      while(g.phase==='placement'){
+        const tile=g.pendingTiles[0],p=legalTileCells(g.board)[0];
+        assert.ok(p,'a legal diagonal-only unmatched tile cell should exist');
+        g=placeUnmatchedTile(g,mayor,tile.id,p.x,p.y,(round+gameNo)%4);
+      }
+      assert.equal(g.phase,'round-complete');
+      if(round<5)g=nextRound(g);
+    }
+    g=nextRound(g);
+    assert.equal(g.phase,'finished');
+    assert.equal(g.finalScoreCalculated,true);
+  }
+});
